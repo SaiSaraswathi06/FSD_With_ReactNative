@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Top Careers 2025 - Career Path Explorer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0a192f;
+      padding: 40px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      color: #8a9bb8;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .careers-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .career-card {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .career-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 28px rgba(0, 100, 255, 0.3);
+    }
+
+    .career-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .career-content {
+      padding: 25px;
+    }
+
+    .career-title {
+      color: #ffffff;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .career-salary {
+      color: #64ffda;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .career-stats {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .stat-item {
+      background: rgba(100, 255, 218, 0.1);
+      color: #64ffda;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    .career-description {
+      color: #ccd6f6;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      color: #8a9bb8;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .careers-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Top Careers in 2025</h1>
+    <p class="subtitle">Explore high-growth, high-salary career paths with projected job openings and salary information</p>
+  </div>
+
+  <div class="careers-container">
+    <!-- Career Card 1 -->
+    <div class="career-card">
+      <img src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Software Developer" class="career-image">
+      <div class="career-content">
+        <h2 class="career-title">Software Developer</h2>
+        <p class="career-salary">$130,160 median salary</p>
+        <div class="career-stats">
+          <span class="stat-item">17% growth</span>
+          <span class="stat-item">125,100 openings</span>
+        </div>
+        <p class="career-description">Design, create, and maintain software applications crucial to daily operations across industries. Requires expertise in programming languages and system design. The role is evolving with AI integration, making it one of the most future-proof careers :cite[2]:cite[8].</p>
+      </div>
+    </div>
+
+    <!-- Career Card 2 -->
+    <div class="career-card">
+      <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Nurse Practitioner" class="career-image">
+      <div class="career-content">
+        <h2 class="career-title">Nurse Practitioner</h2>
+        <p class="career-salary">$126,260 median salary</p>
+        <div class="career-stats">
+          <span class="stat-item">46% growth</span>
+          <span class="stat-item">135,500 openings</span>
+        </div>
+        <p class="career-description">Essential healthcare providers diagnosing and treating various conditions, often serving as primary care providers. With an aging population, this is among the fastest-growing medical professions with excellent job stability :cite[2]:cite[8].</p>
+      </div>
+    </div>
+
+    <!-- Career Card 3 -->
+    <div class="career-card">
+      <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Data Scientist" class="career-image">
+      <div class="career-content">
+        <h2 class="career-title">Data Scientist</h2>
+        <p class="career-salary">$108,020 median salary</p>
+        <div class="career-stats">
+          <span class="stat-item">36% growth</span>
+          <span class="stat-item">73,100 openings</span>
+        </div>
+        <p class="career-description">Collect, analyze, and interpret complex data to help organizations make strategic decisions. Requires expertise in statistics, machine learning, and data visualization. Many positions offer remote work options :cite[2]:cite[8].</p>
+      </div>
+    </div>
+
+    <!-- Career Card 4 -->
+    <div class="career-card">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Physician" class="career-image">
+      <div class="career-content">
+        <h2 class="career-title">Physician</h2>
+        <p class="career-salary">$248,640 median salary</p>
+        <div class="career-stats">
+          <span class="stat-item">4% growth</span>
+          <span class="stat-item">13,100 openings</span>
+        </div>
+        <p class="career-description">Frontline healthcare providers who diagnose and treat medical conditions. Telemedicine options are expanding, allowing some physicians to work remotely. Requires extensive education but offers the highest compensation in healthcare :cite[2]:cite[5].</p>
+      </div>
+    </div>
+
+    <!-- Career Card 5 -->
+    <div class="career-card">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Financial Manager" class="career-image">
+      <div class="career-content">
+        <h2 class="career-title">Financial Manager</h2>
+        <p class="career-salary">$156,100 median salary</p>
+        <div class="career-stats">
+          <span class="stat-item">17% growth</span>
+          <span class="stat-item">138,300 openings</span>
+        </div>
+        <p class="career-description">Guide businesses on investments and long-term financial strategies. The finance sector continues to offer high salaries, especially in tech hubs. Many roles now offer hybrid work arrangements :cite[2]:cite[4].</p>
+      </div>
+    </div>
+
+    <!-- Career Card 6 -->
+    <div class="career-card">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Information Security Analyst" class="career-image">
+      <div class="career-content">
+        <h2 class="career-title">Information Security Analyst</h2>
+        <p class="career-salary">$120,360 median salary</p>
+        <div class="career-stats">
+          <span class="stat-item">28% growth</span>
+          <span class="stat-item">59,100 openings</span>
+        </div>
+        <p class="career-description">Safeguard organizations against cyber threats and ensure data privacy. With increasing digital transformation, this field offers excellent job security and often allows remote work options :cite[2]:cite[8].</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Career Path Explorer | Data sources: US Bureau of Labor Statistics, Forbes, US News
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+    .para{
+        color: #FF6666;
+    }
+    .para1{
+        color: #FF6347;
+    }
+    .para2{
+        color: 	#DC143C ;
+    }
+    .para3{
+        color: #B22222;
+
+    }
+    .para4{
+        color: #8b0000;
+    }
+    /* Blue Shades */
+.para6  { color: #87CEFA; }  /* Light Sky Blue */
+.para7  { color: #1E90FF; }  /* Dodger Blue */
+.para8  { color: #4169E1; }  /* Royal Blue */
+.para9  { color: #0000CD; }  /* Medium Blue */
+.para10 { color: #000080; }  /* Navy */
+
+/* Green Shades */
+.para11 { color: #98FB98; }  /* Pale Green */
+.para12 { color: #32CD32; }  /* Lime Green */
+.para13 { color: #3CB371; }  /* Medium Sea Green */
+.para14 { color: #228B22; }  /* Forest Green */
+.para15 { color: #006400; }  /* Dark Green */
+
+/* Orange Shades */
+.para16 { color: #FFA07A; }  /* Light Salmon */
+.para17 { color: #FF7F50; }  /* Coral */
+.para18 { color: #FFA500; }  /* Orange */
+.para19 { color: #FF8C00; }  /* Dark Orange */
+.para20 { color: #FF6347; }  /* Tomato */
+
+/* Yellow Shades */
+.para21 { color: #FFFFE0; }  /* Light Yellow */
+.para22 { color: #FFFACD; }  /* Lemon Chiffon */
+.para23 { color: #F0E68C; }  /* Khaki */
+.para24 { color: #FFD700; }  /* Gold */
+.para25 { color: #DAA520; }  /* Goldenrod */

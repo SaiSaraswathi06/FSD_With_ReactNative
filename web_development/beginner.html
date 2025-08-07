@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beginner Courses</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; margin: 0; padding: 20px; }
+    .stage { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+    .course { background: #e3f2fd; padding: 15px; margin-bottom: 10px; border-radius: 6px; cursor: pointer; }
+    .course:hover { background: #bbdefb; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <h1>Beginner Courses</h1>
+    <div class="course" onclick="showContent('HTML Basics')">HTML Basics</div>
+    <div class="course" onclick="showContent('CSS Basics')">CSS Basics</div>
+    <div class="course" onclick="showContent('Intro to Web Development')">Intro to Web Development</div>
+    <p id="content"></p>
+  </div>
+
+  <script>
+    function showContent(course) {
+      document.getElementById("content").innerHTML = `<b>${course}</b><br><br>
+        Welcome to ${course}. This course will teach you the fundamentals required to start your journey.`;
+    }
+  </script>
+</body>
+</html>

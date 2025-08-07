@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tech Pulse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://i.pinimg.com/736x/93/0b/7b/930b7b50ca5c15243f160c927ef8860c.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #ecf0f1; /* Softer white */
+            overflow-x: hidden;
+            line-height: 1.5; /* Slightly reduced line height */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header & Navbar */
+        header {
+            width: 100%;
+            position: relative; /* Needed for absolute positioning of sidebar */
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px; /* Reduced padding */
+            background: linear-gradient(90deg, #1d4b68, #2a6184, #1d4b68);
+            color: white;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Softer shadow */
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Reduced gap */
+        }
+
+        .logo-box {
+            background-color: #3498db;
+            color: #fff;
+            font-weight: bold;
+            padding: 7px 10px; /* Reduced padding */
+            border-radius: 6px; /* Slightly less rounded */
+            font-size: 1.1em; /* Slightly smaller */
+        }
+
+        .logo-text {
+            font-size: 22px; /* Slightly smaller */
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px; /* Reduced gap */
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 16px; /* Slightly smaller */
+            padding: 4px 0; /* Reduced padding */
+            transition: color 0.3s ease, transform 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px; /* Slightly adjusted position */
+            left: 0;
+            background-color: #1abc9c;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            color: #1abc9c;
+            transform: translateY(-1px); /* Less pronounced lift */
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Styles (CSS-only) */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f8f8f8;
+            min-width: 160px; /* Reduced width */
+            box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.15); /* Softer shadow */
+            z-index: 1;
+            border-radius: 6px; /* Slightly less rounded */
+            margin-top: 10px; /* Reduced space */
+            overflow: hidden;
+            left: 0;
+            opacity: 0;
+            transform: translateY(8px); /* Less pronounced drop */
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 10px 15px; /* Reduced padding */
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #e6e6e6; /* Slightly lighter hover */
+            color: #3498db;
+        }
+
+        /* Profile Dropdown Specific */
+        .nav-actions {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Reduced gap */
+        }
+
+        .profile-icon {
+            font-size: 24px; /* Slightly smaller */
+            color: white;
+            cursor: pointer;
+            padding: 6px; /* Reduced padding */
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.12); /* Slightly more subtle background */
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px; /* Reduced size */
+            height: 40px; /* Reduced size */
+            box-sizing: border-box;
+        }
+
+        .profile-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #1abc9c;
+        }
+
+        .profile-dropdown-content {
+            left: auto;
+            right: 0;
+            margin-top: 10px; /* Reduced space */
+        }
+
+        .profile-dropdown-content .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px 15px; /* Reduced padding */
+        }
+
+        .profile-dropdown-content .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Hamburger Menu (CSS-only) */
+        .hamburger-container {
+            display: none;
+        }
+
+        #menu-toggle {
+            display: none;
+        }
+
+        .hamburger-icon {
+            font-size: 28px; /* Slightly smaller */
+            color: white;
+            cursor: pointer;
+            display: block;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -260px; /* Reduced width to match */
+            height: 100%;
+            width: 260px; /* Reduced width */
+            background-color: #ecf0f1;
+            padding: 20px; /* Reduced padding */
+            transition: right 0.4s ease-in-out;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1); /* Softer shadow */
+        }
+
+        /* When checkbox is checked, show sidebar */
+        #menu-toggle:checked ~ .sidebar {
+            right: 0;
+        }
+
+        .sidebar .close-btn {
+            font-size: 32px; /* Slightly smaller */
+            color: #3498db;
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 15px; /* Reduced margin */
+        }
+
+        .sidebar a {
+            display: block;
+            margin: 10px 0; /* Reduced spacing */
+            color: #333;
+            text-decoration: none;
+            font-size: 18px; /* Slightly smaller */
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .sidebar a:hover {
+            color: #3498db;
+            transform: translateX(4px); /* Less pronounced slide */
+        }
+
+        /* Sidebar Sub-Menu (CSS-only for display, JavaScript for toggle class) */
+        .sidebar .menu-item {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .sidebar .menu-item > a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar .menu-item > a::after {
+            content: '\25BC';
+            font-size: 0.6em; /* Slightly smaller arrow */
+            margin-left: 8px; /* Reduced margin */
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar .menu-item.active > a::after {
+            transform: rotate(-90deg);
+        }
+
+        .sidebar .sub-menu {
+            display: none;
+            padding-left: 20px; /* Reduced indent */
+            margin-top: 3px; /* Reduced margin */
+            border-left: 1px solid #bdc3c7; /* Thinner border */
+        }
+
+        .sidebar .sub-menu a {
+            font-size: 16px; /* Slightly smaller */
+            margin: 6px 0; /* Reduced spacing */
+            color: #555;
+        }
+
+        .sidebar .sub-menu.show {
+            display: block;
+        }
+
+        /* Sidebar Profile Section */
+        .sidebar .profile-section {
+            margin-top: auto;
+            padding-top: 15px; /* Reduced padding */
+            border-top: 1px solid #ccc;
+            margin-top: 20px; /* Reduced margin */
+        }
+
+        .sidebar .profile-section h4 {
+            color: #2c3e50;
+            margin-bottom: 8px; /* Reduced margin */
+            font-size: 1.1em; /* Slightly smaller */
+        }
+
+        .sidebar .profile-section a {
+            margin: 6px 0; /* Reduced spacing */
+            padding-left: 8px; /* Reduced padding */
+            color: #666;
+        }
+
+        .sidebar .profile-section .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            text-align: center;
+            padding: 10px; /* Reduced padding */
+            border-radius: 4px; /* Slightly less rounded */
+            margin-top: 12px; /* Reduced margin */
+            display: block;
+        }
+
+        .sidebar .profile-section .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 1024px) {
+            .nav-links,
+            .nav-actions {
+                display: none;
+            }
+
+            .hamburger-container {
+                display: block;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 15px 100px; /* Reduced vertical padding */
+            max-width: 900px; /* Slightly narrower max-width */
+            margin: auto;
+            color: #ecf0f1;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px; /* Reduced padding */
+            border-radius: 25px; /* Slightly less rounded */
+            font-size: 14px; /* Slightly smaller */
+            margin-bottom: 25px; /* Reduced margin */
+            backdrop-filter: blur(6px); /* Softer blur */
+            border: 1px solid rgba(255, 255, 255, 0.25); /* Softer border */
+        }
+
+        .hero-title {
+            font-size: 50px; /* Slightly smaller */
+            font-weight: 700;
+            margin-bottom: 12px; /* Reduced margin */
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3); /* Softer shadow */
+        }
+
+        .hero-title span {
+            color: #1abc9c;
+        }
+
+        .subtitle {
+            font-size: 18px; /* Slightly smaller */
+            margin-bottom: 30px; /* Reduced margin */
+            color: #ecf0f1;
+            max-width: 650px; /* Slightly narrower */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Reduced gap */
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons a {
+            padding: 14px 24px; /* Reduced padding */
+            border-radius: 10px; /* Slightly less rounded */
+            font-size: 17px; /* Slightly smaller */
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Reduced gap */
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); /* Softer shadow */
+        }
+
+        .start-btn {
+            background-color: #3498db;
+            color: #fff;
+        }
+
+        .projects-btn {
+            background: none;
+            border: 2px solid #ecf0f1;
+            color: #ecf0f1;
+        }
+
+        .start-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px); /* Less pronounced lift */
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15); /* Softer shadow */
+        }
+
+        .projects-btn:hover {
+            background-color: rgba(255, 255, 255, 0.08); /* Slightly less opaque */
+            border-color: #1abc9c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 70px 15px; /* Reduced vertical padding */
+            text-align: center;
+        }
+
+        .stats-section h2 {
+            font-size: 2.8rem; /* Slightly smaller */
+            font-weight: bold;
+            margin-bottom: 12px; /* Reduced margin */
+            color: #ecf0f1;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Softer shadow */
+        }
+
+        .stats-section p {
+            font-size: 1.1rem; /* Slightly smaller */
+            color: #cfd8dc;
+            margin-bottom: 40px; /* Reduced margin */
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Reduced min-width */
+            gap: 25px; /* Reduced gap */
+            max-width: 1000px; /* Slightly narrower */
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15); /* Slightly less opaque */
+            border: 1px solid rgba(255, 255, 255, 0.25); /* Softer border */
+            border-radius: 16px; /* Slightly less rounded */
+            padding: 20px; /* Reduced padding */
+            backdrop-filter: blur(8px); /* Softer blur */
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1); /* Softer shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: #ecf0f1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px); /* Less pronounced lift */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card .icon {
+            font-size: 2.8rem; /* Slightly smaller */
+            margin-bottom: 15px; /* Reduced margin */
+            color: #1abc9c;
+        }
+
+        .stat-card .value {
+            font-size: 2.2rem; /* Slightly smaller */
+            font-weight: bold;
+            color: #f39c12;
+            margin-bottom: 4px; /* Reduced margin */
+        }
+
+        .stat-card .label {
+            font-size: 1.05rem; /* Slightly smaller */
+            color: #cfd8dc;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <input type="checkbox" id="menu-toggle">
+
+        <div class="sidebar">
+            <label for="menu-toggle" class="close-btn">&times;</label> 
+            
+            <div class="menu-item" onclick="toggleSubMenu(this, 'learningPathSubMenu')">
+                <a href="#">Learning Path</a>
+                <div class="sub-menu" id="learningPathSubMenu">
+                    <a href="knowledgeenter.html">Take Quiz</a>
+                    <a href="#">Explore Courses</a>
+                </div>
+            </div>
+
+            <a href="#">Projects</a>
+            <a href="#">Team Connect</a>
+            <a href="#">Resume Builder</a>
+            <a href="about.html">About</a>
+            <!-- <a href="#">Contact</a> -->
+            
+            <div class="profile-section">
+                <h4>Your Profile</h4>
+                <a href="#">To-Do Tracker</a>
+                <a href="#">Reminders</a>
+                <a href="#" class="logout-btn">Log Out</a>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-box">TP</div>
+                <div class="logo-text">Tech Pulse</div>
+            </div>
+            
+            <div class="nav-links">
+                <div class="dropdown">
+                    <a href="#">Learning Path <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-content" id="learningPathDropdown">
+                        <a href="#">Take Quiz</a>
+                        <a href="#">Explore Courses</a>
+                    </div>
+                </div>
+                <a href="#">Projects</a>
+                <a href="#">Team Connect</a>
+                <a href="#">Resume Builder</a>
+                <a href="about.html">About</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="dropdown">
+                    <span class="profile-icon">&#128100;</span>
+                    <div class="profile-dropdown-content dropdown-content" id="profileDropdown">
+                        <a href="#">To-Do Tracker</a>
+                        <a href="#">Reminders</a>
+                        <a href="#" class="logout-btn">Log Out</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hamburger-container">
+                <label for="menu-toggle" class="hamburger-icon">&#9776;</label> 
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="badge">Welcome to the Future of Learning</div>
+            <h1 class="hero-title">Tech <span>Pulse</span></h1>
+            <p class="subtitle">
+                Decode the future with us. Your ultimate platform for learning, building projects, connecting with peers, and advancing your tech career through cutting-edge technology and AI-powered assistance.
+            </p>
+            <div class="cta-buttons">
+                <a href="#" class="start-btn">
+                    <i class="fas fa-play-circle"></i> Start Learning
+                </a>
+                <a href="#" class="projects-btn">
+                    <i class="fas fa-folder-open"></i> Explore Projects
+                </a>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <h2>Trusted by Thousands</h2>
+            <p>Join our growing community of learners and creators</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <div class="value">10K+</div>
+                    <div class="label">Active Learners</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="value">5K+</div>
+                    <div class="label">Projects Shared</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon"><i class="fas fa-handshake"></i></div>
+                    <div class="value">2K+</div>
+                    <div class="label">Teams Formed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="value">8K+</div>
+                    <div class="label">Resumes Created</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // This JavaScript is ONLY for the sidebar's sub-menu toggle.
+        // The main sidebar open/close and main navbar dropdowns are now pure CSS.
+        function toggleSubMenu(element, subMenuId) {
+            element.classList.toggle("active");
+            var subMenu = document.getElementById(subMenuId);
+            subMenu.classList.toggle("show");
+        }
+    </script>
+</body>
+</html>

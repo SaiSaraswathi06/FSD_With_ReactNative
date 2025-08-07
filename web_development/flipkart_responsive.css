@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f1f3f6;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  background-color: white;
+  padding: 10px 20px;
+}
+
+.navbar img {
+  height: 40px;
+}
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  background-color: rgb(229, 233, 239);
+  width: 100%;
+  max-width: 620px;
+  height: 40px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 16px;
+  color: grey;
+  background-color: rgb(229, 233, 239);
+}
+
+.search-icon {
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: grey;
+  font-size: 20px;
+}
+
+.user, .cart, .store, .dots {
+  font-size: 18px;
+  margin: 5px 10px;
+  
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  background-color: #f1f3f6;
+}
+
+.left-section,
+.middle-section {
+  background-color: white;
+  padding: 15px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.right-banner {
+  background-color: #e0dfdf;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.right-banner img {
+  width: 100%;
+  height: 620px;
+  object-fit: cover;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.product-card {
+  background-color: #fff;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* .product-card p{
+    display: flex;
+    align-items: flex-start;
+} */
+
+.product-card img {
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.green {
+  color: green;
+  font-weight: bold;
+  display: flex;
+  align-items: flex-start;
+}
+
+
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-search {
+    max-width: 100%;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user, .cart, .store, .dots {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,43 @@
+.parent{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    /* justify-content: start;
+    align-items: start; */
+    width: 100%;
+    height: 500px;
+    border: 2px solid black;
+
+}
+.child1, .child2, .child3, .child4, .child5{
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+}
+.child1{
+    background-color: blueviolet;
+    justify-self: start;
+    align-self: start;
+}
+.child2{
+    background-color: aqua;
+    justify-self: center;
+    align-self: center;
+   
+}
+.child3{
+    background-color: yellowgreen;
+    /* justify-self: end; */
+    align-self: end;
+}
+.child4{
+    background-color: violet;
+    justify-self: start;
+    align-self: end;
+}
+.child5{
+    background-color: tomato;
+}

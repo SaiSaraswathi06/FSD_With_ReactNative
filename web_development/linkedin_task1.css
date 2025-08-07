@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  background: #87CEEB;
+}
+
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #87CEEB;
+}
+
+/* Sun */
+.sun {
+  position: absolute;
+  top: 50px;
+  right: 100px;
+  width: 60px;
+  height: 60px;
+  background: yellow;
+  border-radius: 50%;
+   box-shadow: 0px 0px 75px 20px orange;
+    background-color: rgb(255, 247, 0);
+  z-index: 1;
+}
+
+/* Tree trunks */
+.tree {
+  position: absolute;
+  bottom: 200px;
+  width: 20px;
+  height: 100px;
+  background: #8B4513;
+  box-shadow: ;
+  z-index: 2;
+}
+
+.tree.left { left: 100px; }
+.tree.right { left: 1070px; }
+
+/* Tree leaves */
+.leaf {
+  position: absolute;
+  width: 50px;
+  height: 70px;
+  background: green;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.tree .leaf1 { top: -60px; left: -20px; }
+.tree .leaf2 { top: -60px; left: 10px; }
+.tree .leaf3 { top: -90px; left: -5px; }
+.tree .leaf4 { top: -75px; left: -30px; }
+.tree .leaf5 { top: -75px; left: 20px; }
+.tree .leaf6{ top: -75px; left: 50px; }
+
+/* Road */
+.road {
+  position: absolute;
+  bottom: 100px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: #333;
+  border-top: 2px solid #666;
+}
+
+/* Road dividers */
+.divider {
+  position: absolute;
+  bottom: 125px;
+  width: 60px;
+  height: 20px;
+  background: white;
+}
+
+/* Vehicle */
+.vehicle {
+  position: absolute;
+  bottom: 140px;
+  left: 500px;
+  width: 150px;
+  height: 60px;
+  background: pink;
+  box-shadow: 50px 50px 20px  grey  ;
+  z-index: 4;
+}
+
+.vehicle-top {
+  position: absolute;
+  top: -40px;
+  left: 30px;
+  width: 80px;
+  height: 40px;
+  background: violet;
+}
+
+.wheel {
+  position: absolute;
+  bottom: -20px;
+  width: 30px;
+  height: 30px;
+  background: black;
+  border: 3px solid white;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.wheel.left { left: 20px; }
+.wheel.right { right: 20px; }

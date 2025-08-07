@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to top, #87CEEB, #B0E0E6);
+  animation: dayToNight 10s infinite alternate;
+  transition: background 2s;
+}
+
+/* Sun and Moon using CSS only */
+.sun, .moon {
+  position: absolute;
+  top: 50px;
+  right: 100px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  z-index: 1;
+  transition: opacity 2s;
+}
+
+.sun {
+  background: yellow;
+  box-shadow: 0 0 50px 15px orange;
+  animation: sunFade 10s infinite alternate;
+}
+
+.moon {
+  background: #f0f0f0;
+  box-shadow: 0 0 30px 10px white;
+  opacity: 0;
+  animation: moonFade 10s infinite alternate;
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  width: 100px;
+  top: 80px;
+  animation: floatClouds 30s linear infinite;
+}
+
+.cloud1 { left: -100px; animation-delay: 0s; }
+.cloud2 { left: -300px; top: 120px; animation-delay: 10s; }
+
+/* Trees */
+.tree {
+  position: absolute;
+  bottom: 100px;
+  width: 80px;
+  height: auto;
+}
+
+.tree.left { left: 80px; }
+.tree.right { right: 80px; }
+
+/* Road */
+.road {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100px;
+  background: #333;
+}
+
+/* Car */
+.car {
+  position: absolute;
+  bottom: 20px;
+  width: 150px;
+  animation: moveCar 8s linear infinite;
+}
+
+/* Animations */
+@keyframes moveCar {
+  0% { left: -200px; }
+  100% { left: 110%; }
+}
+
+@keyframes floatClouds {
+  0% { left: -200px; }
+  100% { left: 120%; }
+}
+
+@keyframes dayToNight {
+  0% {
+    background: linear-gradient(to top, #87CEEB, #B0E0E6);
+  }
+  100% {
+    background: linear-gradient(to top, #0D1B2A, #1B263B);
+  }
+}
+
+@keyframes sunFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes moonFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}

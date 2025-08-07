@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Visiting Card</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+ 
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #191818;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .grandparent{
+    perspective: 250px;
+}
+.parent{
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s linear;
+    width:500px;
+    height: 500px;
+}
+.back{
+    top: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-style: italic;
+    flex-direction: column;
+    transform: rotateY(180deg);
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    width: 600px;
+    height: 290px;
+    background: linear-gradient(to right, #d4fc79, #96e6a1);
+    border-radius: 18px;
+    box-shadow: 0 0 75px 20px rgba(180, 231, 43, 0.4);
+    overflow: hidden;
+
+}
+.parent:hover{
+    transform: rotateY(180deg);
+}
+
+    .card {
+      display: flex;
+      width: 600px;
+      height: 290px;
+      background: linear-gradient(to right, #d4fc79, #96e6a1);
+      border-radius: 18px;
+      box-shadow: 0 0 75px 20px rgba(180, 231, 43, 0.4);
+      overflow: hidden;
+    }
+
+    .left-section {
+      flex: 1;
+      /* background-color: #a6fc51; */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid rgb(24, 23, 23);
+      object-fit: cover;
+    }
+
+    .right-section {
+      flex: 2;
+      padding: 20px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #211f1f;
+    }
+
+    .top-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .name-role {
+      min-width: 180px;
+    }
+
+    .name {
+      font-size: 26px;
+      font-weight: bold;
+      color: #2c003e;
+      margin: 0;
+    }
+
+    .role {
+      font-size: 16px;
+      margin-top: 6px;
+      color: #4a0072;
+    }
+
+    .contact-info p {
+      font-size: 14px;
+      margin: 6px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+    }
+
+    .contact-info i {
+      margin-right: 8px;
+      color: #170d1d;
+    }
+
+    .social-section p {
+      font-size: 14px;
+      margin: 6px 0;
+    }
+
+    .socials {
+      display: flex;
+      gap: 20px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #190e20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grandparent">
+    <div class="parent">
+  <div class="card">
+    <div class="left-section">
+      <img src="./Folder1/folder2/profilepic.jpg" alt="Profile" class="profile-img" />
+    </div>
+    <div class="right-section">
+      <div class="top-info">
+        <div class="name-role">
+          <h2 class="name">Sai <br /> Saraswathi</h2>
+          <p class="role">Full Stack Development Trainee</p>
+        </div>
+        <div class="contact-info">
+          <p><i class="fa fa-envelope"></i> saisaraswathiganja@gmail.com</p>
+          <p><i class="fa fa-phone"></i> +91 123456789</p>
+          <p><i class="fa fa-map-marker-alt"></i> Kakinada, Andhra Pradesh</p>
+          <p><i class="fab fa-linkedin"></i> Sai Saraswathi Ganja</p>
+        </div>
+      </div>
+      <div class="social-section">
+        <p><strong>Contact me via:</strong></p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="back">
+    <div>thank you</div>
+  </div>
+  </div>
+</div>
+</body>
+</html>

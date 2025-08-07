@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        body{
+            height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main{
+            
+            width: 500px;
+            height: 300px;
+            /* border: 10px solid ; */
+            border-radius: 20px;
+            /* gap: 10px; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background-color: rgb(73, 73, 108);     
+            box-shadow: 0px 0px 50px 0px;
+                  
+        }
+        .card-parent{
+            width: 100%;
+            color: white;
+            height: 100svh;
+            gap: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* border: 2px solid ; */
+            /* border-radius: 10px; */
+        }
+        
+        .minutes,.seconds{
+            font-family: "Bitcount Prop Single", system-ui; 
+            width: 100px;
+            height: 100px;
+            background-color: rgb(194, 194, 193);
+            gap: 10px;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            font-size: 60px;
+            /* border: 2px solid ; */
+            border-radius: 10px;
+        }
+        .dots{
+             width: 50px;
+            height: 100px;
+            gap: 10px;
+             display: flex;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+
+            font-size: 60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+    <!-- <div class="text">COUNTDOWN</div> -->
+    <div class="card-parent">
+        <div class="minutes"></div>
+        <div class="dots">:</div>
+        <div class="seconds"></div>
+    </div>
+    </div>
+    <script>
+        var time=600;
+        const IntervalName1=setInterval(function(){
+            time=time-1;
+            console.log(parseInt(time/60),":",time%60);
+            document.getElementsByClassName("minutes")[0].innerText=parseInt(time/60);
+            document.getElementsByClassName("seconds")[0].innerText=parseInt(time%60)
+
+        },1000)
+        setTimeout(function(){
+            clearInterval(IntervalName1)
+        },600000)
+    </script>
+</body>
+</html>

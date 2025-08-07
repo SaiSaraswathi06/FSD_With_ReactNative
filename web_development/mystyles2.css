@@ -1,0 +1,85 @@
+.demo{
+    width:150px;
+    height:150px;
+    background-color:black;
+    animation-name: Myanimation;
+    animation-duration: 4s;
+    position: relative;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    /* animation-direction: reverse; */
+}
+.dem1{
+    width:150px;
+    height:150px;
+    background-color:red;
+    animation-name: Myanimation;
+    animation-duration: 4s;
+    position: relative;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+}
+.dem2{
+    width:150px;
+    height:150px;
+    background-color:aqua;
+    animation-name: Myanimation;
+    animation-duration: 4s;
+    position: relative;
+    animation-timing-function: ease-out;
+    /* animation-delay: 1s; */
+
+    animation-iteration-count: infinite;
+}
+.dem3{
+    width:150px;
+    height:150px;
+    background-color:blue;
+    animation-name: Myanimation;
+    animation-duration: 4s;
+    position: relative;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+} 
+
+@keyframes Myanimation{
+     /* from{
+        background-color: black;
+        left: 0px;
+        border-radius: 0px;
+    }
+    to{
+        background-color: red;
+        left: 200px;
+        border-radius: 75px;
+    }  */
+      /* 0%{
+        background-color: black;
+      }
+      20%{
+        background-color: red;
+      }
+      60%{
+        background-color: green;
+      }
+      100%{
+        background-color: blue; */
+      /* } */
+      0%{
+        left: 0px;
+        background-color: aqua;
+      }
+      40%{
+        left: 50px;
+        background-color: blueviolet;
+      }
+      60%{
+        left: 150px;
+        background-color: palevioletred;
+      }
+      100%{
+        left: 400px;
+        background-color: black;
+      }
+     
+}

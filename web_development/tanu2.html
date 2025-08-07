@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Team Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f4c75, #3282b8);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px 40px;
+    }
+
+    .badge {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 52px; font-weight: 800; margin-bottom: 20px; text-align: center; }
+    .subtitle {
+      font-size: 18px; max-width: 800px; text-align: center;
+      line-height: 1.6; margin-bottom: 40px;
+    }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+      width: 100%; max-width: 900px; position: relative;
+    }
+    .controls input {
+      flex-grow: 1; width: auto; padding: 14px 20px; font-size: 16px;
+      border: none; border-radius: 10px; background-color: #1b4965;
+      color: white; padding-right: 120px;
+    }
+    .controls input::placeholder { color: #ccc; }
+    .controls .search-select {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      padding: 8px 10px; font-size: 15px; border: none; border-radius: 8px;
+      background-color: #0d344d; color: white; appearance: none;
+      background-image: url('data:image/svg+xml;charset=UTF-8,<svg fill="%23ddd" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat; background-position: right 8px center;
+      background-size: 14px 14px; padding-right: 30px; cursor: pointer; z-index: 10;
+    }
+
+    .cards-container {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 32px; padding: 40px 10px; width: 100%; max-width: 1200px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.07); border-radius: 16px;
+      padding: 24px; color: #fff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); display: flex;
+      flex-direction: column; justify-content: space-between;
+      min-height: 460px; box-sizing: border-box; position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease; overflow: hidden;
+      width: calc(25% - 24px);
+    }
+    .card:hover { transform: scale(1.03); box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); }
+
+    .card::before {
+      content: ""; position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.05) 100%);
+      transform: rotate(25deg); opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+    }
+    .card:hover::before { animation: shimmer 2s infinite linear; opacity: 1; }
+    @keyframes shimmer {
+      0% { transform: rotate(25deg) translateX(-100%); }
+      100% { transform: rotate(25deg) translateX(100%); }
+    }
+
+    .profile-pic {
+      width: 80px; height: 80px; border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2); margin: 0 auto 16px auto;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background-position: center; background-size: cover;
+    }
+    .card h2 { font-size: 22px; margin-bottom: 10px; text-align: center; }
+    .role, .location { font-size: 15px; margin-bottom: 6px; opacity: 0.9; text-align: center; }
+    .info { list-style: none; margin: 16px 0 12px 0; padding: 0; font-size: 15px; line-height: 26px; }
+    .info li { display: flex; justify-content: space-between; margin: 4px 0; }
+    .label { font-size: 14px; margin-top: 10px; margin-bottom: 10px; font-weight: 600; }
+    .tag {
+      background-color: #01778a; color: #fff; padding: 6px 14px;
+      border-radius: 20px; font-size: 13px; display: inline-block; margin-bottom: 12px;
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .skills span {
+      background-color: rgba(255, 255, 255, 0.1); padding: 6px 12px;
+      font-size: 13px; border-radius: 16px;
+    }
+    .footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .status { font-size: 13px; padding: 5px 14px; border-radius: 20px; }
+    .status.available { background-color: #36d399; }
+    .status.busy { background-color: #888; }
+    .connect-btn {
+      background: linear-gradient(to right, #3b82f6, #60a5fa); color: white;
+      padding: 8px 18px; border-radius: 12px; border: none; cursor: pointer;
+      font-size: 14px; transition: transform 0.2s ease;
+    }
+    .connect-btn:hover { transform: scale(1.05); }
+
+    .no-results {
+        text-align: center;
+        padding: 50px;
+        font-size: 20px;
+        opacity: 0.8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+    }
+    .no-results i {
+        font-size: 60px;
+        color: rgba(255, 255, 255, 0.6);
+    }
+    .no-results img {
+        width: 100px;
+        height: 100px;
+        opacity: 0.7;
+        filter: grayscale(80%);
+    }
+
+    @media (max-width: 1200px) {
+      .card {
+        width: calc(33.33% - 21.33px);
+      }
+    }
+    @media (max-width: 900px) {
+      .card {
+        width: calc(50% - 16px);
+      }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 36px; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .controls input { width: 100%; padding-right: 20px; }
+      .controls .search-select {
+        position: relative; width: 100%; margin-top: 10px; right: auto; top: auto;
+        transform: none; background-position: right 15px center; padding-right: 40px;
+      }
+      .card {
+        width: 90%;
+        max-width: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="badge">🤝 Team Building</div>
+  <h1>Team Connect</h1>
+  <p class="subtitle">
+    Find the perfect teammates for your next hackathon or project.<br />
+    Connect with developers, designers, and innovators from around the world.
+  </p>
+
+  <div class="controls">
+    <input type="text" id="main-search-input" placeholder="Search by name, role, skills, or location..." />
+    <select class="search-select" id="filter-dropdown">
+      <option value="">All Categories</option>
+      <option value="frontend">Frontend Development</option>
+      <option value="backend">Backend Development</option>
+      <option value="ui/ux">UI/UX Design</option>
+      <option value="ai/ml">AI/ML Engineering</option>
+      <option value="data-science">Data Science</option>
+      <option value="devops">DevOps</option>
+      <option value="mobile">Mobile Development</option>
+      <option value="cybersecurity">Cybersecurity</option>
+      <option value="blockchain">Blockchain Development</option>
+      <option value="game-dev">Game Development</option>
+      <option value="cloud-computing">Cloud Computing</option>
+      <option value="qa-testing">QA & Testing</option>
+    </select>
+  </div>
+
+  <div class="cards-container" id="cards-container"></div>
+
+  <script>
+    const teamMembers = [
+      { name: "Sarah Chen", role: "Full Stack Developer", location: "San Francisco, CA", experience: "3 years", projects: "12", hackathons: "5", lookingFor: "AI/ML Hackathon", skills: ["React", "Node.js", "Python", "MongoDB"], status: "available", profilePic: "http://googleusercontent.com/file_content/0" },
+      { name: "Mike Johnson", role: "Mobile Developer", location: "New York, NY", experience: "4 years", projects: "8", hackathons: "7", lookingFor: "Mobile App Competition", skills: ["React Native", "Flutter", "iOS", "Android"], status: "available", profilePic: "http://googleusercontent.com/file_content/1" },
+      { name: "Emma Davis", role: "UI/UX Designer", location: "Austin, TX", experience: "2 years", projects: "15", hackathons: "3", lookingFor: "Design Challenge", skills: ["Figma", "Adobe XD", "Prototyping", "User Research"], status: "busy", profilePic: "" },
+      { name: "Alex Lee", role: "Backend Developer", location: "Seattle, WA", experience: "5 years", projects: "10", hackathons: "6", lookingFor: "API Development Project", skills: ["Java", "Spring Boot", "SQL", "AWS", "Microservices"], status: "available", profilePic: "" },
+      { name: "Sophia Martinez", role: "Data Scientist", location: "Boston, MA", experience: "3 years", projects: "7", hackathons: "4", lookingFor: "Machine Learning Research", skills: ["Python", "Pandas", "Scikit-learn", "TensorFlow", "R"], status: "available", profilePic: "" },
+      { name: "David Kim", role: "DevOps Engineer", location: "Denver, CO", experience: "6 years", projects: "9", hackathons: "2", lookingFor: "Cloud Infrastructure Setup", skills: ["Docker", "Kubernetes", "Azure", "Terraform", "CI/CD"], status: "busy", profilePic: "" },
+      { name: "Olivia White", role: "Frontend Developer", location: "Los Angeles, CA", experience: "2 years", projects: "10", hackathons: "5", lookingFor: "Responsive Web Design", skills: ["Vue.js", "JavaScript", "HTML", "CSS", "TypeScript"], status: "available", profilePic: "" },
+      { name: "James Brown", role: "Cybersecurity Analyst", location: "Washington, D.C.", experience: "4 years", projects: "6", hackathons: "3", lookingFor: "Security Audit Project", skills: ["Penetration Testing", "Network Security", "Risk Assessment", "Compliance", "Incident Response"], status: "available", profilePic: "" },
+      { name: "Liam O'Connell", role: "Blockchain Developer", location: "Dublin, Ireland", experience: "3 years", projects: "4", hackathons: "2", lookingFor: "Decentralized App (dApp)", skills: ["Solidity", "Ethereum", "Web3.js", "Smart Contracts", "Truffle"], status: "available", profilePic: "" },
+      { name: "Mia Gupta", role: "Game Developer", location: "London, UK", experience: "5 years", projects: "8", hackathons: "3", lookingFor: "Indie Game Project", skills: ["Unity", "C#", "Unreal Engine", "Blender", "Game Design"], status: "busy", profilePic: "" },
+      { name: "Noah Taylor", role: "Cloud Architect", location: "Toronto, Canada", experience: "7 years", projects: "11", hackathons: "4", lookingFor: "Large Scale Cloud Migration", skills: ["AWS", "GCP", "Azure", "Cloud Computing", "Solution Design"], status: "available", profilePic: "" },
+      { name: "Isabella Clark", role: "QA Engineer", location: "Berlin, Germany", experience: "3 years", projects: "9", hackathons: "1", lookingFor: "Automated Testing Framework", skills: ["Selenium", "JIRA", "Test Automation", "Manual Testing"], status: "available", profilePic: "" },
+      { name: "Lucas Hall", role: "AI Engineer", location: "Paris, France", experience: "4 years", projects: "6", hackathons: "5", lookingFor: "Deep Learning Application", skills: ["PyTorch", "NLP", "Computer Vision", "Machine Learning"], status: "available", profilePic: "" },
+      { name: "Ava Perez", role: "Embedded Systems Engineer", location: "Tokyo, Japan", experience: "5 years", projects: "7", hackathons: "2", lookingFor: "IoT Device Integration", skills: ["C++", "RTOS", "Firmware", "Hardware Interfacing"], status: "busy", profilePic: "" },
+      { name: "Ethan Scott", role: "Technical Writer", location: "Sydney, Australia", experience: "3 years", projects: "10", hackathons: "0", lookingFor: "Documentation Project", skills: ["Markdown", "API Documentation", "User Guides", "Confluence"], status: "available", profilePic: "" },
+      { name: "Charlotte King", role: "Product Manager", location: "Chicago, IL", experience: "6 years", projects: "13", hackathons: "3", lookingFor: "Product Launch Team", skills: ["Agile", "Scrum", "Market Research", "Roadmapping"], status: "busy", profilePic: "" }
+    ];
+
+    const searchInput = document.getElementById('main-search-input');
+    const filterDropdown = document.getElementById('filter-dropdown');
+    const cardsContainer = document.getElementById('cards-container');
+
+    const NO_RESULTS_MESSAGE = `
+      <div class="no-results">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>Oops! No teammates found for that search. Try broadening your criteria!</p>
+        <img src="https://via.placeholder.com/100/3282b8/FFFFFF?text=Team" alt="No results icon" />
+      </div>
+    `;
+
+    function renderCards(membersToRender) {
+      if (membersToRender.length === 0) {
+        cardsContainer.innerHTML = NO_RESULTS_MESSAGE;
+        return;
+      }
+      cardsContainer.innerHTML = membersToRender.map(member => {
+        const skillsHtml = member.skills.map(skill => <span>${skill}</span>).join('');
+        const statusClass = member.status === 'available' ? 'available' : 'busy';
+        const profilePicStyle = member.profilePic ? background-image: url('${member.profilePic}') : '';
+
+        const searchData = [
+          member.name, member.role, member.location, member.lookingFor, ...member.skills
+        ].join(' ').toLowerCase();
+
+        return `
+          <div class="card" data-searchable="${searchData}">
+            <div class="profile-pic" style="${profilePicStyle}"></div>
+            <h2>${member.name}</h2>
+            <p class="role">👨‍💻 ${member.role}</p>
+            <p class="location">📍 ${member.location}</p>
+            <ul class="info">
+              <li>Experience : <span>${member.experience}</span></li>
+              <li>Projects : <span>${member.projects}</span></li>
+              <li>Hackathons : <span>${member.hackathons}</span></li>
+            </ul>
+            <p class="label">Looking for:</p>
+            <div class="tag highlight">${member.lookingFor}</div>
+            <p class="label">Skills:</p>
+            <div class="skills">${skillsHtml}</div>
+            <div class="footer">
+              <span class="status ${statusClass}">${member.status === 'available' ? 'Available' : 'Busy'}</span>
+              <button class="connect-btn">💬 Connect</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterCards() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const selectedCategory = filterDropdown.value.toLowerCase(); 
+
+      const filteredMembers = teamMembers.filter(member => {
+        const memberSearchableText = [
+          member.name, member.role, member.location, member.lookingFor, ...member.skills
+        ].map(item => item.toLowerCase()).join(' ');
+
+        const matchesSearchTerm = memberSearchableText.includes(searchTerm);
+        const matchesCategory = selectedCategory ? memberSearchableText.includes(selectedCategory) : true;
+        
+        return matchesSearchTerm && matchesCategory;
+      });
+      renderCards(filteredMembers);
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    filterDropdown.addEventListener('change', () => {
+      searchInput.value = filterDropdown.value;
+      filterCards();
+    });
+
+    renderCards(teamMembers);
+  </script>
+
+</body>
+</html>

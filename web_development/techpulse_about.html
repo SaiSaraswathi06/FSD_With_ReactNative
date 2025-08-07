@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | Tech Pulse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+
+
+.navbar {
+      background: rgb(244, 242, 242);
+      color: #698792;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      background-color: #064656;
+      color: white;
+      padding: 8px 12px;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f85a1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-size: 17px;
+      font-weight: 600;
+      color: #337898;
+    }
+
+    .nav-links a:hover {
+    text-decoration: underline;
+    text-decoration-color: #1b5d72;
+    color: #666f78;
+    position: relative;
+    left: 5px;
+    text-shadow: 0px 0px greenyellow;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-actions a {
+      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    .login-btn,
+    .signup-btn {
+      background-color: #1b5d72;
+      color: white;
+    }
+
+    .login-btn:hover,
+    .signup-btn:hover {
+      background-color: rgb(127, 165, 179);
+      color: #333;
+    }
+
+    /* === Hamburger Menu === */
+    .hamburger {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* === Sidebar (Mobile Menu) === */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 270px;
+      height: 100vh;
+      background-color: white;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+      z-index: 999;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+      left: 0;
+    }
+
+    .sidebar .close-btn {
+      align-self: flex-end;
+      font-size: 28px;
+      cursor: pointer;
+      color: #444;
+    }
+
+    .sidebar a {
+      color: #1f4f61;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .sidebar .nav-actions {
+      flex-direction: column;
+      gap: 10px;
+    }
+        .start-btn {
+      background-color: #005379;
+      color: #1b1b1b;
+    }
+
+    .projects-btn {
+      background: none;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .start-btn:hover {
+      background-color: #bccace;
+    }
+
+    .projects-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* About Section */
+    .about-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #f8fafc;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      margin-bottom: 40px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+    .about-section {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 30px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .about-section:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .about-section h2 {
+      color: #38bdf8;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .about-section p {
+      color: #dbeafe;
+      line-height: 1.6;
+    }
+
+    /* Team Section */
+    .team-section {
+      margin-top: 70px;
+      text-align: center;
+    }
+
+    .team-section h2 {
+      font-size: 2.3rem;
+      color: #f1f5f9;
+      margin-bottom: 30px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .member-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+      height: 200px;
+    }
+
+    .member-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .member-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid black;
+      margin-bottom: 10px;
+      object-fit: cover;
+    }
+
+    .member-card h3 {
+      color: black;
+      margin: 5px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: rgba(30, 41, 59, 0.9);
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 12px;
+      margin-top: 70px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .cta-box h2 {
+      font-size: 2rem;
+      color: #f8fafc;
+      margin-bottom: 15px;
+    }
+
+    .cta-box p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .cta-box a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .cta-box a:hover {
+      background-color: #0ea5e9;
+      color: #f8fafc;
+    }
+
+    /* Footer */
+    .footer {
+      background: rgba(0, 0, 0, 0.85);
+      color: #cbd5e1;
+      padding: 40px 30px 20px;
+      font-size: 0.95rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .footer-section a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-section a:hover {
+      text-decoration: underline;
+    }
+
+    .technical-hub-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .th-logo-box {
+      width: 40px;
+      height: 40px;
+      background-color: #38bdf8;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+
+    .social-links a {
+      margin-right: 10px;
+      color: #38bdf8;
+      font-size: 1.2rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #475569;
+      padding-top: 15px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+     @media (max-width: 1024px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+        color: #1f85a1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+    <div class="close-btn" onclick="toggleSidebar()">×</div>
+    <a href="#">Learning Path</a>
+    <a href="#">Projects</a>
+    <a href="#">To-Do Tracker</a>
+    <a href="#">Team Connect</a>
+    <a href="#">Resume Builder</a>
+    <a href="about.html">About</a>
+    <a href="#">Contact</a>
+    <div class="nav-actions">
+      <a href="login3.html" class="login-btn">Log In</a>
+      <a href="signup1.html" class="signup-btn">Sign Up</a>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="logo">
+      <div class="logo-box">TP</div>
+      <div class="logo-text">Tech Pulse</div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Learning Path</a>
+      <a href="#">Projects</a>
+      <a href="#">To-Do Tracker</a>
+      <a href="#">Team Connect</a>
+      <a href="#">Resume Builder</a>
+      <a href="about.html">About</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login3.html" class="login-btn">Log In</a>
+      <a href="signup1.html" class="signup-btn">Sign Up</a>
+    </div>
+    <div class="hamburger" onclick="toggleSidebar()">☰</div>
+  </div>
+  <!-- About Content -->
+    <div class="about-container">
+    <h1>About Tech Pulse</h1>
+    <div class="about-grid">
+      <div class="about-section">
+        <h2>Our Mission</h2>
+        <p>To empower every learner and aspiring developer by providing a structured, AI-driven platform that takes them from absolute beginner to confident professional through personalized learning, collaborative projects, and real-world experiences.</p>
+      </div>
+      <div class="about-section">
+        <h2>What We Offer</h2>
+        <p>🎯 Personalized Learning Paths based on your skill level.<br>
+✅ Pre-learning Knowledge Check to classify into Beginner / Intermediate / Advanced.<br>
+💡 Curated Courses & Content with practical knowledge.<br>
+🧠 Built-in AI Assistant for doubts, guidance, and resume building.<br>
+🧑‍💻 Project Expo to upload and explore real-time student projects.<br>
+🤝 Find Team Members & collaborate via chat.<br>
+📋 To-Do Tracker to organize your daily learning goals.<br>
+💼 Internship Hub with opportunities and application links.<br>
+📄 AI Resume Builder with editable templates and auto-generation.<br>
+
+</p>
+      </div>
+      <div class="about-section">
+        <h2>Why Choose Us?</h2>
+        <p>✅ All-in-One platform from Learning → Practice → Career.<br>
+🤖 AI-driven support at every step.<br>
+📚 Learn at your own pace with structured content.<br>
+👥 Collaborate and grow with community support.<br>
+💼 Get internship-ready and job-prepared with practical exposure.<br>
+🧾 Build professional resumes even if you’re a beginner.<br></p>
+      </div>
+      <div class="about-section">
+        <h2>Our Vision</h2>
+        <p>To build the most innovative and inclusive learning ecosystem where knowledge meets opportunity, projects spark creativity, and careers are shaped with technology and AI support.</p>
+      </div>
+    </div>
+    <!-- Team Section -->
+    <div class="team-section">
+      <h2>Our Team</h2>
+      <div class="team-grid">
+        <div class="member-card">
+          <img src="./Folder1/folder2/profilepic.jpg" alt="Member 1">
+          <h3>Sarswathi</h3>
+        </div>
+        <div class="member-card">
+          <img src="./Folder1/folder2/53a39ecf-b4dd-469f-b5e9-7b2c4281f8f0.jpg" alt="Member 2">
+          <h3>Sai Divya</h3>
+        </div>
+        <div class="member-card">
+          <img src="./Folder1/folder2/thub_profile.jpeg" alt="Member 3">
+          <h3>Thanuja</h3>
+        </div>
+        <div class="member-card">
+          <img src="./Folder1/folder2/mounika.jpg" alt="Member 4">
+          <h3>Mounika</h3>
+        </div>
+        <div class="member-card">
+          <img src="./Folder1/folder2/poojitha.jpg" alt="Member 5">
+          <h3>Poojitha</h3>
+        </div>
+        <div class="member-card">
+          <img src="./Folder1/folder2/tulasi.png" alt="Member 6">
+          <h3>Tulasi</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <h2>Join Tech Pulse Today</h2>
+      <p>Start your learning journey, showcase your projects, and connect with like-minded innovators.</p>
+      <a href="#">Get Started</a>
+      <a href="#">Explore Courses</a>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="technical-hub-logo">
+          <div class="th-logo-box">TP</div>
+          <div class="th-logo-text">TECH PULSE</div>
+        </div>
+        <p>Your ultimate platform for mastering tech skills, innovating with projects, and accelerating your tech career.</p>
+      </div>
+
+      <div class="footer-section contact-info">
+        <h3>Contact</h3>
+        <p>Call: <a href="tel:+919896878873">+91 83 43 81 81 81</a></p>
+        <p>Email: <a href="mailto:support@techpulse.com">support@techpulse.com</a></p>
+        <p>Address: 123 Tech Lane, Innovation City, State, ZIP</p>
+      </div>
+
+      <div class="footer-section social-media">
+        <h3>Our Social Media</h3>
+        <div class="social-links">
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Learning Path</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">To-Do Tracker</a></li>
+          <li><a href="#">Team Connect</a></li>
+          <li><a href="#">Resume Builder</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+   
+
+    <div class="footer-bottom">
+      Copyright 2025 Technical Hub. All Rights Reserved
+    </div>
+  </footer>
+
+</body>
+</html>

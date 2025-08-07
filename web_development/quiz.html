@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Check Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #3a0ca3, #4361ee);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffb703;
+      transition: width 0.3s ease;
+    }
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+    .result {
+      font-size: 1.3rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Knowledge Check</h1>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <p class="question-count">Question 1 of 5</p>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+  </div>
+
+  <script>
+    // Questions Data
+    var quizData = [
+      { q: "What does HTML stand for?", o: ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool Markup Language", "Hyperlink and Text Markup Language"], a: 0 },
+      { q: "What does CSS stand for?", o: ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Colorful Style Sheets"], a: 1 },
+      { q: "Which language structures web pages?", o: ["JavaScript", "Python", "HTML", "C++"], a: 2 },
+      { q: "Which is used for web styling?", o: ["HTML", "CSS", "C", "Java"], a: 1 },
+      { q: "Which is a scripting language for web?", o: ["JavaScript", "PHP", "Both A & B", "C++"], a: 2 }
+    ];
+
+    var questionEl = document.querySelector(".question");
+    var optionsEl = document.querySelector(".options");
+    var progressFill = document.querySelector(".progress-fill");
+    var questionCountEl = document.querySelector(".question-count");
+    var resultEl = document.querySelector(".result");
+
+    var current = 0;
+    var score = 0;
+
+    function loadQuestion() {
+      var data = quizData[current];
+      questionEl.textContent = data.q;
+      optionsEl.innerHTML = "";
+      for (var i = 0; i < data.o.length; i++) {
+        var btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = data.o[i];
+        btn.setAttribute("data-index", i);
+        btn.onclick = checkAnswer;
+        optionsEl.appendChild(btn);
+      }
+      questionCountEl.textContent = "Question " + (current + 1) + " of " + quizData.length;
+      progressFill.style.width = (current / quizData.length) * 100 + "%";
+    }
+
+    function checkAnswer(e) {
+      var selected = parseInt(e.target.getAttribute("data-index"));
+      if (selected === quizData[current].a) score++;
+      current++;
+      if (current < quizData.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+   function showResult() {
+  questionEl.style.display = "none";
+  optionsEl.style.display = "none";
+  questionCountEl.style.display = "none";
+  progressFill.style.width = "100%";
+  resultEl.style.display = "block";
+
+  var level;
+  if (score <= 2) level = "beginner";
+  else if (score === 3) level = "intermediate";
+  else level = "advanced";
+
+  resultEl.innerHTML = `
+    You scored <b>${score}</b> out of <b>${quizData.length}</b>.<br>
+    Suggested Course: <b>${level.charAt(0).toUpperCase() + level.slice(1)}</b><br><br>
+    <button onclick="window.location.href='${level}.html'" style="padding:10px 20px; background:#ffb703; border:none; border-radius:6px; cursor:pointer;">Start ${level} Courses</button>
+  `;
+}
+
+    loadQuestion();
+  </script>
+</body>
+</html>

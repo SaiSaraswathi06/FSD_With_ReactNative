@@ -1,0 +1,28 @@
+.parent{
+    width: 200px;
+    height: 200px;
+    border-top: 5px;
+    border-top-color: red;
+    border-top-style: solid;
+
+    border-right: 3px;
+    border-right-color: green;
+    border-right-style: dotted;
+
+    border-bottom: 6px;
+    border-bottom-color: black;
+    border-bottom-style: groove;
+
+    border-left: 10px;
+    border-left-color: yellow;
+    border-left-style: dashed;
+    border-bottom-left-radius: 100px;
+    border-bottom-right-radius: 100px;
+}
+
+.child{
+    width: calc(200px/2);
+    height: calc(200px/2);
+    border: 3px solid blue;
+    border-radius: 100px;
+}

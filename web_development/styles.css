@@ -1,0 +1,48 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f0;
+    color: #333;
+    margin: 0;
+    padding: 0 20px;
+}
+
+.title {
+    color: darkblue;
+    text-shadow: 2px 2px 5px lightgray;
+    text-decoration: underline;
+    margin-top: 20px;
+}
+
+.section {
+    color: indigo;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: underline;
+    font-weight: bold;
+    margin-top: 40px;
+}
+
+.bio {
+    text-align: justify;
+    margin: 10px 30px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.decorated {
+    margin: 10px 30px;
+    text-align: justify;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.underline {
+    text-decoration: underline;
+    color: green;
+    font-weight: bold;
+}
+
+.overline {
+    text-decoration: overline;
+    color: blue;
+    font-wei

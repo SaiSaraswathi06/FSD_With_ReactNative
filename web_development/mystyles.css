@@ -1,0 +1,60 @@
+.first{
+    width: 350px;
+    height: 350px;
+    background-image:linear-gradient(violet, pink,red,orange)
+    /* background-image: radial-gradient(red,blue 33%,green 66% ); */
+    /* background-image: repeating-radial-gradient(red 5%,blue 10%,green 15%); */
+    /* background-image: conic-gradient(at 50% 50%,red,blue,green); */
+    /* border-radius: 50%; */
+}
+.second{
+    width: 350px;
+    height: 350px;
+    /* background-image:linear-gradient(violet, pink,red,orange) */
+    background-image: radial-gradient(red,blue 33%,green 66% );
+    /* background-image: repeating-radial-gradient(red 5%,blue 10%,green 15%); */
+    /* background-image: conic-gradient(at 50% 50%,red,blue,green); */
+    /* border-radius: 50%; */
+}
+.third{
+    width: 350px;
+    height: 350px;
+    background-image:linear-gradient(violet, pink,red,orange)
+    /* background-image: radial-gradient(red,blue 33%,green 66% ); */
+    background-image: repeating-radial-gradient(red 5%,blue 10%,green 15%);
+    /* background-image: conic-gradient(at 50% 50%,red,blue,green); */
+    /* border-radius: 50%; */
+}
+.fourth{
+    width: 350px;
+    height: 350px;
+    /* background-image:linear-gradient(violet, pink,red,orange) */
+    /* background-image: radial-gradient(red,blue 33%,green 66% ); */
+    /* background-image: repeating-radial-gradient(red 5%,blue 10%,green 15%); */
+    background-image: conic-gradient(at 50% 50%,red,blue,green);
+    border-radius: 50%;
+}
+.fifth{
+    width:350px;
+    height: 350px;
+    position: relative;
+    top: 150px;
+    border: 1px solid orange;
+    box-shadow: 0px 0px 75px 20px orange;
+    border-radius: 50%;
+    background-color: rgb(255, 247, 0);
+
+}
+.sixth{
+    position: relative;
+    top: 190px;
+    width: 500px;
+    height: 350px;
+    font-size: 160px;
+    color: rgba(255, 247, 0, 0.489);
+    /* text-shadow: 20px 20px 5px red; */
+    text-shadow: 0px 0px 25px rgb(255, 247, 0);
+}
+body{
+    background-color: black;
+}

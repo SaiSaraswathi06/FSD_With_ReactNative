@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gradient Login UI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #f9e3ae, #eeb4f0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 350px;
+      background: #fff;
+      border-radius: 30px;
+      padding: 40px 30px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating circles */
+    .circle1, .circle2, .circle3 {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    .circle1 {
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, #f08cc4, #ffa94d);
+      top: -60px;
+      left: -60px;
+    }
+
+    .circle2 {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, #e56be0, #ffc56d);
+      top: 20px;
+      right: -30px;
+      animation-delay: 1.5s;
+    }
+
+    .circle3 {
+      width: 20px;
+      height: 20px;
+      background: #ff94c2;
+      bottom: 50px;
+      left: 40px;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .title h2 {
+      font-weight: bold;
+      font-size: 24px;
+      background: linear-gradient(to right, #6a1b9a, #ff4081);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title p {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #aaa;
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+    }
+
+    .input-group input {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid #d1c4e9;
+      padding: 10px 5px;
+      font-size: 14px;
+      outline: none;
+      background: transparent;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #ba68c8;
+    }
+
+    .forgot {
+      text-align: right;
+      font-size: 12px;
+      color: #aaa;
+      margin-top: -15px;
+      margin-bottom: 25px;
+      cursor: pointer;
+    }
+
+    .forgot:hover {
+      text-decoration: underline;
+      color: #ff4081;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: linear-gradient(to right, #f271d5, #fbb040);
+      color: white;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="circle1"></div>
+    <div class="circle2"></div>
+    <div class="circle3"></div>
+
+    <div class="title">
+      <h2>LOG IN</h2>
+      <p>TO CONTINUE</p>
+    </div>
+
+    <div class="input-group">
+      <input type="text" placeholder="Username">
+    </div>
+    <div class="input-group">
+      <input type="password" placeholder="Password">
+    </div>
+
+    <div class="forgot">Forgot it?</div>
+
+    <button class="login-btn">LOG IN</button>
+  </div>
+</body>
+</html>

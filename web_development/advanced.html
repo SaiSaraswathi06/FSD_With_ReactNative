@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Courses</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; margin: 0; padding: 20px; }
+    .stage { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+    .course { background: #f3e5f5; padding: 15px; margin-bottom: 10px; border-radius: 6px; cursor: pointer; }
+    .course:hover { background: #e1bee7; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <h1>Advanced Courses</h1>
+    <div class="course" onclick="showContent('React JS')">React JS</div>
+    <div class="course" onclick="showContent('Node.js & Express')">Node.js & Express</div>
+    <div class="course" onclick="showContent('Full Stack Project')">Full Stack Project</div>
+    <p id="content"></p>
+  </div>
+
+  <script>
+    function showContent(course) {
+      document.getElementById("content").innerHTML = `<b>${course}</b><br><br>
+        Welcome to the advanced ${course} course with real-world projects.`;
+    }
+  </script>
+</body>
+</html>

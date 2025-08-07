@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Actionable Reminders | Tech Pulse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+    /* Custom CSS Variables */
+    :root {
+        --main-color: #ad6ad6;
+        --main-color-50: #f5eaff;
+        --secondary-color: #7025a5;
+    }
+
+    /* Global Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+        scroll-padding-top: 80px; /* Prevent content from being hidden under fixed navbar */
+    }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #e9f0f7;
+        color: #333;
+        padding: 30px;
+        line-height: 1.6;
+        margin: 0;
+        padding-top: 80px; /* Add padding to body to account for fixed navbar */
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* --- Navbar & Menus --- */
+    .navbar {
+        background: white;
+        color: var(--main-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 30px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        height: 80px;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-text {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--main-color);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 20px;
+        margin-left: auto;
+        align-items: center;
+    }
+
+    .nav-links a {
+        position: relative;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--main-color);
+        text-decoration: none;
+    }
+
+    /* Underline animation ONLY for links without .no-underline */
+    .nav-links a:not(.no-underline)::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        height: 2px;
+        width: 0;
+        background-color: var(--main-color);
+        transition: width 0.3s ease-in-out;
+    }
+    .nav-links a:not(.no-underline):hover::after { width: 100%; }
+
+    .profile-menu { 
+        position: relative; 
+        margin-left: 20px;
+    }
+    .profile-icon { 
+        font-size: 28px; 
+        color: var(--main-color); 
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    .profile-menu:hover .profile-icon {
+        transform: scale(1.1);
+    }
+    .dropdown {
+        position: absolute;
+        top: 50px;
+        right: 0;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        display: none;
+        flex-direction: column;
+        min-width: 180px;
+        z-index: 1001;
+    }
+    .dropdown.show {
+        display: flex;
+    }
+    .dropdown a {
+        padding: 10px 15px;
+        color: #be3af2;
+        text-decoration: none;
+        font-weight: 500;
+        border-bottom: 1px solid #f0e0ff;
+    }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { background-color: var(--main-color-50); }
+
+    .nav-links .dropdown-container { 
+        position: relative;
+    }
+    .nav-links .dropdown-container .dropdown {
+        top: 100%;
+        left: 0;
+        padding: 5px 0;
+    }
+    .nav-links .dropdown-container:hover .dropdown { display: flex; }
+    .nav-links .dropdown-container .dropdown a { white-space: nowrap; }
+
+    .hamburger { 
+        display: none; 
+        font-size: 28px; 
+        cursor: pointer; 
+        color: var(--main-color);
+        transition: transform 0.3s ease;
+    }
+    .hamburger:hover {
+        transform: scale(1.1);
+    }
+    
+    .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        background: #7025a5;
+        padding: 20px 30px;
+        width: 100%;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        height: calc(100vh - 80px);
+        overflow-y: auto;
+        z-index: 999;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-out;
+    }
+    .mobile-menu.show { 
+        display: flex; 
+        transform: translateX(0); 
+    }
+    .mobile-menu a {
+        color: #ffffff;
+        font-weight: 600;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-menu a:hover {
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 5px;
+        padding-left: 12px;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu .mobile-nav-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .mobile-learning-path-toggle, .mobile-profile-toggle {
+        color: white;
+        font-weight: 600;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .mobile-learning-path-toggle i, .mobile-profile-toggle i {
+        transition: transform 0.3s ease-in-out;
+    }
+    .mobile-learning-path-toggle.active i, .mobile-profile-toggle.active i {
+        transform: rotate(90deg);
+    }
+    .mobile-learning-path-submenu, .mobile-profile-submenu {
+        display: none;
+        flex-direction: column;
+        padding-left: 20px;
+        background: #fcf6fe;
+        border-radius: 5px;
+        margin-top: 10px;
+        padding: 10px;
+        gap: 10px;
+    }
+    .mobile-learning-path-submenu.show, .mobile-profile-submenu.show {
+        display: flex;
+    }
+    .mobile-learning-path-submenu a, .mobile-profile-submenu a {
+        border-bottom: none;
+        padding: 5px 0;
+        color: var(--main-color);
+        font-weight: 500;
+    }
+    .mobile-learning-path-submenu a:hover, .mobile-profile-submenu a:hover {
+        background-color: var(--main-color-50);
+        color: var(--main-color);
+    }
+
+    /* Updated @media query for mobile */
+    @media (max-width: 768px) {
+        body {
+            padding: 15px;
+            padding-top: 80px; /* Maintain space for fixed navbar */
+        }
+        
+        .navbar {
+            padding: 15px 20px;
+        }
+        
+        .nav-links {
+            display: none;
+        }
+        
+        .profile-menu {
+            display: none;
+        }
+        
+        .hamburger {
+            display: block;
+        }
+        
+        .mobile-menu {
+            top: 80px;
+        }
+        
+        /* Adjust main content to account for fixed navbar */
+        .main-content {
+            margin-top: 20px;
+        }
+    }
+    /* --- Main Content & Reminders --- */
+    header {
+        background: linear-gradient(45deg, rgba(145, 29, 198, 1), rgba(169, 102, 219, 1));
+        padding: 40px 20px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        text-align: center;
+        color: #fff;
+        font-size: 3rem;
+        font-weight: 700;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .main-content {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #ede1fa;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        padding: 30px;
+    }
+    .filters {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 15px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .filter-btn {
+        background: none;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #666;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    .filter-btn:hover {
+        color: var(--secondary-color);
+        background-color: var(--main-color-50);
+    }
+    .filter-btn.active {
+        color: #7025a5;
+        border-bottom: 3px solid #7025a5;
+        background-color: #f7f0ff;
+    }
+    .reminder-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .reminder-item {
+        background: #fdfdfd;
+        border: 1px solid #e0e9f0;
+        border-left: 6px solid #4a90e2;
+        padding: 20px 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+    .reminder-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .reminder-item.status-due { border-left-color: #d9534f; }
+    .reminder-item.status-pending { border-left-color: #f0ad4e; }
+    .reminder-item.status-new { border-left-color: #5cb85c; }
+    .reminder-item.status-info { border-left-color: #5bc0de; }
+    .reminder-item.status-completed {
+        border-left-color: #777;
+        opacity: 0.7;
+        text-decoration: line-through;
+        background-color: #f5f5f5;
+    }
+    .reminder-item.status-completed .item-actions button { display: none; }
+    .item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    .item-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-right: 15px;
+        flex-grow: 1;
+    }
+    .item-date {
+        font-size: 14px;
+        color: #7f8c8d;
+        white-space: nowrap;
+    }
+    .item-description {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 15px;
+    }
+    .item-status {
+        font-size: 13px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        align-self: flex-start;
+        margin-bottom: 10px;
+    }
+    .status-tag-due { background-color: #f2dede; color: #a94442; }
+    .status-tag-pending { background-color: #fcf8e3; color: #8a6d3b; }
+    .status-tag-new { background-color: #dff0d8; color: #3c763d; }
+    .status-tag-info { background-color: #d9edf7; color: #31708f; }
+    .status-tag-completed { background-color: #ececec; color: #777; }
+    .item-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: auto;
+    }
+    .action-btn {
+        background-color: #0056b3;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s;
+    }
+    .action-btn:hover { background-color: #003366; transform: translateY(-2px); }
+    .action-btn.mark-done { background-color: #28a745; }
+    .action-btn.mark-done:hover { background-color: #218838; }
+    .action-btn.view-details { background-color: #6c757d; }
+    .action-btn.view-details:hover { background-color: #545b62; }
+    @media (max-width: 768px) {
+        .item-header { flex-direction: column; align-items: flex-start; margin-bottom: 5px; }
+        .item-title { font-size: 18px; }
+        .item-date { font-size: 13px; }
+        .item-description { font-size: 15px; margin-bottom: 10px; }
+        .item-actions { flex-direction: column; gap: 8px; }
+        .action-btn { width: 100%; }
+    }
+    @media (max-width: 480px) {
+        header {
+            font-size: 2rem;
+            padding: 30px 15px;
+        }
+        h1 {
+            font-size: 2.2rem;
+        }
+        p.subtitle {
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+        .course-section h2 {
+            font-size: 1.5rem;
+        }
+        .course-section p, .course-section ul, pre code {
+            font-size: 0.9rem;
+        }
+        .action-button {
+            display: block;
+            width: calc(100% - 20px);
+            margin: 10px auto;
+        }
+        .video-wrapper {
+            padding-bottom: 75%;
+        }
+    }
+    </style>
+</head>
+<body>
+
+    
+    <div class="navbar">
+        <div class="logo-container">
+            <div class="logoimg"><img src="../Img/Brain Meets Circuitry Icon.png" width="40" alt="Tech Pulse Logo"></div>
+            <div class="logo-text">Tech Pulse</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="tech3.html">Home</a>
+            <div class="dropdown-container">
+                <a href="#" class="no-underline">Learning Path</a>
+                <div class="dropdown">
+                    <a href="explore_courses.html">Explore Courses</a>
+                    <a href="knowledgeenter.html">Knowledge Check</a>
+                </div>
+            </div>
+            <a href="projects">Projects</a>
+            <a href="internships.html">Internships</a>
+            <a href="teamconnect">Team Connect</a>
+            <a href="resume.html">Resume Builder</a>
+        </div>
+        
+        <div class="profile-menu" id="profileMenu">
+            <i class="fas fa-user-circle profile-icon" id="profileIcon"></i>
+            <div class="dropdown" id="profileDropdown">
+                <a href="todo">To-Do Tracker</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="Remainders.html">Reminders</a>
+                <a href="signup1.html">Sign Up</a>
+                <a href="login3.html">Log In</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+        
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars" id="hamburgerIcon"></i>
+        </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="tech3.html">Home</a>
+        <div class="mobile-learning-path-toggle" id="mobileLearningPathToggle">
+            Learning Path <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="mobile-learning-path-submenu" id="mobileLearningPathSubmenu">
+            <a href="explore_courses.html">Explore Courses</a>
+            <a href="knowledgeenter.html">Knowledge Check</a>
+        </div>
+        <a href="projects.html">Projects</a>
+        <a href="internships.html">Internships</a>
+        <a href="teamconnect">Team Connect</a>
+        <a href="resume.html">Resume Builder</a>
+        <div class="mobile-profile-toggle" id="mobileProfileToggle">
+            Profile <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="mobile-profile-submenu" id="mobileProfileSubmenu">
+            <a href="todo.html">To-Do Tracker</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="Remainders.html">Reminders</a>
+            <a href="signup1.html">Sign Up</a>
+            <a href="login3.html">Log In</a>
+            <a href="#">Logout</a>
+        </div>
+    </div>
+
+    <header>✨ Your Actionable Reminders</header>
+
+    <div class="main-content">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Reminders</button>
+            <button class="filter-btn" data-filter="pending">Pending Tasks</button>
+            <button class="filter-btn" data-filter="completed">Completed Tasks</button>
+            <button class="filter-btn" data-filter="new">New Info</button>
+        </div>
+        <div class="reminder-list" id="reminderList"></div>
+    </div>
+
+    <script>
+        // Navbar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const hamburger = document.getElementById('hamburger');
+            const hamburgerIcon = document.getElementById('hamburgerIcon');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            hamburger.addEventListener('click', function() {
+                mobileMenu.classList.toggle('show');
+                if (mobileMenu.classList.contains('show')) {
+                    hamburgerIcon.classList.remove('fa-bars');
+                    hamburgerIcon.classList.add('fa-times');
+                } else {
+                    hamburgerIcon.classList.remove('fa-times');
+                    hamburgerIcon.classList.add('fa-bars');
+                }
+            });
+            
+            // Desktop profile dropdown
+            const profileIcon = document.getElementById('profileIcon');
+            const profileDropdown = document.getElementById('profileDropdown');
+            
+            profileIcon.addEventListener('click', function() {
+                profileDropdown.classList.toggle('show');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.profile-menu') && profileDropdown.classList.contains('show')) {
+                    profileDropdown.classList.remove('show');
+                }
+                
+                // Close mobile menu when clicking outside
+                if (!e.target.closest('.navbar') && mobileMenu.classList.contains('show')) {
+                    mobileMenu.classList.remove('show');
+                    hamburgerIcon.classList.remove('fa-times');
+                    hamburgerIcon.classList.add('fa-bars');
+                }
+            });
+            
+            // Mobile submenus
+            const mobileLearningPathToggle = document.getElementById('mobileLearningPathToggle');
+            const mobileLearningPathSubmenu = document.getElementById('mobileLearningPathSubmenu');
+            const mobileProfileToggle = document.getElementById('mobileProfileToggle');
+            const mobileProfileSubmenu = document.getElementById('mobileProfileSubmenu');
+            
+            mobileLearningPathToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileLearningPathSubmenu.classList.toggle('show');
+            });
+            
+            mobileProfileToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileProfileSubmenu.classList.toggle('show');
+            });
+            
+            // Desktop dropdown menus
+            const dropdownContainers = document.querySelectorAll('.dropdown-container');
+            dropdownContainers.forEach(container => {
+                container.addEventListener('mouseenter', function() {
+                    this.querySelector('.dropdown').style.display = 'flex';
+                });
+                
+                container.addEventListener('mouseleave', function() {
+                    this.querySelector('.dropdown').style.display = 'none';
+                });
+            });
+        });
+
+        // Data for reminders - more structured for dynamic display
+        let reminders = [
+            { id: '1', title: 'Submit Final Project', date: 'Due: Aug 15, 2025', description: 'Your Full-Stack Career Guidance project is due soon. Ensure all features are integrated.', status: 'due' },
+            { id: '2', title: 'Prepare for Weekly Code Review', date: 'Mon, 5 PM IST', description: 'Outline your progress and any challenges faced for the team code review session.', status: 'pending' },
+            { id: '3', title: 'Update Resume for Infosys Drive', date: 'Drive: Aug 20, 2025', description: 'Refine your resume and practice aptitude/coding questions for the Infosys placement drive.', status: 'due' },
+            { id: '4', title: 'Attend UI/UX Design Workshop', date: 'Aug 10, 2025', description: 'Join the Figma workshop to learn creative design practices. Limited spots!', status: 'new' },
+            { id: '5', title: 'Complete React Fundamentals Module 3', date: 'Due: Jul 30, 2025', description: 'Finish "React State Management" module to unlock the next quiz and progress in your learning path.', status: 'pending' },
+            { id: '6', title: 'Take Advanced JavaScript Quiz', date: 'Available after: Aug 1, 2025', description: 'Test your advanced JS skills! Requires completion of "Advanced JS Concepts" course.', status: 'new' },
+            { id: '7', title: 'Explore New Course: AI/ML Fundamentals', date: 'Added Today!', description: 'A new cutting-edge course on AI and Machine Learning has been added to the platform.', status: 'new' },
+            { id: '8', title: 'Accept Team Project Invitation', date: 'From: "Web Wizards"', description: 'You\'ve been invited to collaborate on the "E-commerce Platform Redesign" project. Join the team!', status: 'pending' },
+            { id: '9', title: 'Review Project Feedback: "CareerPath AI"', date: 'Received: Jul 24, 2025', description: 'Your project "CareerPath AI" received new feedback and likes! Check it out and improve.', status: 'new' },
+            { id: '10', title: 'Apply for Front-End Dev Internship', date: 'Deadline: Aug 5, 2025', description: 'An internship at "Tech Solutions Inc." matches your profile. Apply before the deadline!', status: 'due' },
+            { id: '11', title: 'Use AI Chatbot for Resume Tips', date: 'Anytime', description: 'Ask our AI Chatbot for personalized advice to build a stronger resume.', status: 'info' },
+            { id: '12', title: 'Retake Python Data Structures Quiz', date: 'Score: 60% (Below pass)', description: 'You can retake the "Python Data Structures" quiz. Review the related modules first.', status: 'pending' }
+        ];
+
+        const reminderListDiv = document.getElementById('reminderList');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Function to render reminders
+        function renderReminders(filter = 'all') {
+            reminderListDiv.innerHTML = '';
+            const filteredReminders = reminders.filter(reminder => {
+                if (filter === 'all') return true;
+                return reminder.status === filter;
+            });
+            if (filteredReminders.length === 0) {
+                reminderListDiv.innerHTML = '<p style="text-align: center; color: #777; padding: 30px;">No reminders found for this category.</p>';
+                return;
+            }
+            filteredReminders.forEach(reminder => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `reminder-item status-${reminder.status} ${reminder.status === 'completed' ? 'status-completed' : ''}`;
+                itemDiv.dataset.id = reminder.id;
+
+                let statusText = '';
+                let statusClass = '';
+                switch(reminder.status) {
+                    case 'due': statusText = 'Due Soon'; statusClass = 'status-tag-due'; break;
+                    case 'pending': statusText = 'Pending Action'; statusClass = 'status-tag-pending'; break;
+                    case 'new': statusText = 'New Information'; statusClass = 'status-tag-new'; break;
+                    case 'info': statusText = 'Information'; statusClass = 'status-tag-info'; break;
+                    case 'completed': statusText = 'Completed'; statusClass = 'status-tag-completed'; break;
+                    default: statusText = 'Task'; statusClass = '';
+                }
+
+                itemDiv.innerHTML = `
+                    <div class="item-header">
+                        <h3 class="item-title">${reminder.title}</h3>
+                        <span class="item-date">${reminder.date}</span>
+                    </div>
+                    <span class="item-status ${statusClass}">${statusText}</span>
+                    <p class="item-description">${reminder.description}</p>
+                    <div class="item-actions">
+                        ${reminder.status !== 'completed' ?
+                            `<button class="action-btn mark-done" onclick="markAsDone('${reminder.id}')">Mark as Done</button>
+                             <button class="action-btn view-details" onclick="viewDetails('${reminder.id}')">View Details</button>`
+                            : ''
+                        }
+                    </div>
+                `;
+                reminderListDiv.appendChild(itemDiv);
+            });
+        }
+
+        // Function to mark a reminder as done
+        function markAsDone(id) {
+            const index = reminders.findIndex(r => r.id === id);
+            if (index !== -1) {
+                reminders[index].status = 'completed';
+                renderReminders(document.querySelector('.filter-btn.active').dataset.filter);
+            }
+            alert(`Reminder "${reminders[index].title}" marked as done!`);
+        }
+
+        // Function to simulate viewing details
+        function viewDetails(id) {
+            const reminder = reminders.find(r => r.id === id);
+            if (reminder) {
+                alert(`Viewing details for: ${reminder.title}\nDescription: ${reminder.description}\n(This would navigate to a specific page or open a modal in a full app.)`);
+            }
+        }
+
+        // Event listeners for filter buttons
+        filterButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                event.target.classList.add('active');
+                renderReminders(event.target.dataset.filter);
+            });
+        });
+
+    function toggleMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburgerIcon = document.getElementById('hamburger').querySelector('i');
+
+      mobileMenu.classList.toggle('show');
+
+      if (mobileMenu.classList.contains('show')) {
+        hamburgerIcon.classList.remove('fa-bars');
+        hamburgerIcon.classList.add('fa-times');
+      } else {
+        hamburgerIcon.classList.remove('fa-times');
+        hamburgerIcon.classList.add('fa-bars');
+      }
+    }
+
+    // Function for the desktop profile dropdown
+    function toggleProfileMenu() {
+      const dropdown = document.getElementById('profileDropdown');
+      if (window.innerWidth > 768) {
+        dropdown.style.display = dropdown.style.display === 'flex' ? 'none' : 'flex';
+      }
+    }
+
+    // Function for the mobile profile submenu
+    function toggleMobileProfileSubmenu() {
+      const submenu = document.querySelector('.mobile-profile-submenu');
+      const toggleButton = document.querySelector('.mobile-profile-toggle');
+
+      if (submenu.style.display === 'flex') {
+        submenu.style.display = 'none';
+        toggleButton.classList.remove('active');
+      } else {
+        submenu.style.display = 'flex';
+        toggleButton.classList.add('active');
+      }
+    }
+
+    // New function for the mobile Learning Path submenu
+    function toggleMobileLearningPathSubmenu() {
+      const submenu = document.querySelector('.mobile-learning-path-submenu');
+      const toggleButton = document.querySelector('.mobile-learning-path-toggle');
+
+      if (submenu.style.display === 'flex') {
+        submenu.style.display = 'none';
+        toggleButton.classList.remove('active');
+      } else {
+        submenu.style.display = 'flex';
+        toggleButton.classList.add('active');
+      }
+    }
+
+    window.addEventListener('click', function (e) {
+      // Close desktop profile dropdown on outside click
+      const profileIcon = document.querySelector('.profile-icon');
+      const dropdown = document.getElementById('profileDropdown');
+      if (window.innerWidth > 768 && !profileIcon.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.style.display = 'none';
+      }
+
+      // Close mobile profile submenu if click is outside
+      const mobileProfileSection = document.querySelector('.mobile-profile-section');
+      const mobileProfileSubmenu = document.querySelector('.mobile-profile-submenu');
+      if (window.innerWidth <= 768 && mobileProfileSubmenu.style.display === 'flex' && !mobileProfileSection.contains(e.target) && !e.target.closest('.mobile-menu')) {
+          mobileProfileSubmenu.style.display = 'none';
+          document.querySelector('.mobile-profile-toggle').classList.remove('active');
+      }
+
+      // Close mobile learning path submenu if click is outside
+      const mobileLearningPathSection = document.querySelector('.mobile-learning-path-section');
+      const mobileLearningPathSubmenu = document.querySelector('.mobile-learning-path-submenu');
+      if (window.innerWidth <= 768 && mobileLearningPathSubmenu.style.display === 'flex' && !mobileLearningPathSection.contains(e.target) && !e.target.closest('.mobile-menu')) {
+          mobileLearningPathSubmenu.style.display = 'none';
+          document.querySelector('.mobile-learning-path-toggle').classList.remove('active');
+      }
+    });
+
+    // Close mobile submenus when mobile menu itself is closed
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenu.addEventListener('transitionend', () => {
+        if (!mobileMenu.classList.contains('show')) {
+            const profileSubmenu = document.querySelector('.mobile-profile-submenu');
+            const profileToggleButton = document.querySelector('.mobile-profile-toggle');
+            if (profileSubmenu) {
+                profileSubmenu.style.display = 'none';
+            }
+            if (profileToggleButton) {
+                profileToggleButton.classList.remove('active');
+            }
+
+            const learningPathSubmenu = document.querySelector('.mobile-learning-path-submenu');
+            const learningPathToggleButton = document.querySelector('.mobile-learning-path-toggle');
+            if (learningPathSubmenu) {
+                learningPathSubmenu.style.display = 'none';
+            }
+            if (learningPathToggleButton) {
+                learningPathToggleButton.classList.remove('active');
+            }
+        }
+    });
+    // Initial rendering of reminders when the page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        renderReminders();
+    });
+    </script>
+</body>
+</html>

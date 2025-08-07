@@ -1,0 +1,86 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100svh;
+    perspective: 1000px;
+    background-color: rgb(1, 1, 1);
+}
+.cube{
+    position: relative;
+    height: 200px;
+    width: 200px;
+    /* border: 3px solid black; */
+    /* background: black; */
+    transform-style: preserve-3d;
+    animation: myanimations 5s infinite linear;
+}
+.cube div{
+    /* width: 200px;
+    height: 200px; */
+    /* background-color:rgb(246, 226, 226); */
+    border: 2px solid rgb(19, 18, 18);
+    /* position: absolute; */
+    /* opacity: 0.5; */
+    /* font-size: 170px;
+    justify-content: center;
+    align-items: center; */
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    /* grid-template-rows: 1fr 1fr 1fr; */
+   
+
+    
+}
+
+
+.left{
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    transform: rotateY(90deg) translateZ(100px);
+    background-color: red;
+  
+}
+.right{
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    transform: rotateY(90deg) translateZ(-100px);
+    background-color: yellow;
+}
+.top{
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    transform: rotateX(90deg) translateZ(100px);
+    background-color: blue;
+
+}
+.bottom{
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    transform: rotateX(90deg) translateZ(-100px);
+    background-color: green;
+}
+.front{
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    transform: translateZ(100px);
+    background-color: orange;
+}
+.back{
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    transform:  translateZ(-100px);
+    background-color: white;
+}
+@keyframes myanimations {
+    100%{
+       transform: rotateX(360deg) rotateZ(360deg) rotateY(360deg) ; 
+    }
+    
+}

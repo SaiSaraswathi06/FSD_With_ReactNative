@@ -1,0 +1,46 @@
+.myimage1{
+    width:100px
+}
+.myimage2{
+    width:200px
+}
+.myimage3{
+    width:300px
+}
+.parent{
+    width: 500px;
+}
+.child{
+    width:50%;
+}
+.heading{
+    /* border-width: 5px;
+    border-color: red;
+    border-style:  groove; */
+    /* dashed, dotted */
+    /* short end property 
+    sequence--> border: border-width border-style border-color */
+    /* border: 2px dashed green; */
+/* 
+    border-top: 5px;
+    border-top-color:red ;
+    border-top-style: solid;
+    border-right: 3px;
+    border-right-color:pink ;
+    border-right-style: dotted;
+    border-bottom: 6px;
+    border-bottom-color:black;
+    border-bottom-style: groove;
+    border-left: 4px;
+    border-left-color:blue ;
+    border-left-style: dashed; */
+    border: 5px solid red;
+    border-radius: 10px;
+/*     
+    border-radius: 25%; */
+    border-top-left-radius: 30px;
+    border-top-right-radius: 20px ;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 50px;
+
+}

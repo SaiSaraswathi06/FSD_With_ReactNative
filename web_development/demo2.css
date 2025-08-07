@@ -1,0 +1,16 @@
+ *{
+                margin: 0;
+                padding: 0;
+            }
+            .myheader{
+                color: red;
+                background-color: black;
+            }
+            .card{
+                height: 200px;
+                width: 200px;
+                background-color: grey;
+                border: 1px solid red;
+
+            }
+              

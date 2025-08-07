@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quick Guide - Career Path Explorer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(9, 55, 124, 0.7), rgba(10, 65, 147, 0.7)), 
+                  url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .animated-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .animated-background span {
+      position: absolute;
+      display: block;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      animation: float 25s linear infinite;
+      bottom: -150px;
+    }
+
+    .animated-background span:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
+    .animated-background span:nth-child(2) { left: 25%; width: 40px; height: 40px; animation-delay: 4s; }
+    .animated-background span:nth-child(3) { left: 40%; width: 60px; height: 60px; animation-delay: 2s; }
+    .animated-background span:nth-child(4) { left: 55%; width: 30px; height: 30px; animation-delay: 6s; }
+    .animated-background span:nth-child(5) { left: 70%; width: 70px; height: 70px; animation-delay: 3s; }
+    .animated-background span:nth-child(6) { left: 85%; width: 50px; height: 50px; animation-delay: 5s; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-1000px) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      max-width: 900px;
+      height: 80vh;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      overflow-y: auto;
+    }
+
+    h1 {
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 25px;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    ul li:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+      transform: scale(1.01);
+    }
+
+    ul li img {
+      width: 60px;
+      height: 60px;
+      margin-right: 20px;
+      border-radius: 10px;
+    }
+
+    ul li span {
+      font-size: 18px;
+      color: #e0eaff;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #ccc;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating bubbles -->
+  <div class="animated-background">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Scrollable guide card -->
+  <div class="container">
+    <h1>Quick Guide</h1>
+    <ul>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png" alt="Interest">
+        <span>🎯 <strong>Identify your interests and strengths:</strong> Reflect on your hobbies, skills, and passions. This helps you choose a career that aligns with what you enjoy and excel at.</span>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135767.png" alt="Education Path">
+        <span>📚 <strong>Explore available education paths:</strong> Review UG/PG courses, diploma programs, and certifications. Find out what's required and where each path leads.</span>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/512/167/167707.png" alt="Exam">
+        <span>📝 <strong>Prepare for entrance exams:</strong> Identify exams like JEE, NEET, CAT, UPSC, or IELTS based on your goal. Make a preparation schedule and gather resources.</span>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/512/3105/3105815.png" alt="College">
+        <span>🏫 <strong>Select institutions or training centers:</strong> Research colleges based on ranking, placement, faculty, and facilities. Don't forget to check deadlines and scholarships.</span>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/512/2714/2714018.png" alt="Launch">
+        <span>🚀 <strong>Start your journey:</strong> Once enrolled, focus on building a strong foundation. Develop skills, take online courses, and seek mentorship.</span>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/512/3557/3557086.png" alt="Mentorship">
+        <span>👥 <strong>Seek guidance:</strong> Connect with mentors, seniors, and professionals. Learn from their experiences and take help in making major decisions.</span>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/512/942/942748.png" alt="Portfolio">
+        <span>💼 <strong>Create your portfolio:</strong> Add academic work, projects, internships, and certificates. Use LinkedIn or GitHub to showcase your achievements.</span>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384014.png" alt="Internship">
+        <span>💡 <strong>Get practical experience:</strong> Do internships, part-time work, and live projects. Apply what you learn, gain exposure, and build confidence.</span>
+      </li>
+    </ul>
+
+    <div class="footer">
+      &copy; 2025 Career Path Explorer | Empowering Your Future
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #5bb9ad;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #14647f;
+      font-weight: 600;
+    }
+
+    .top-btn {
+      background-color: #1e918d;
+      color: white;
+      padding: 6px 20px;
+      border: none;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+    .login-box {
+      flex: 1;
+      padding: 80px;
+      z-index: 2;
+      background-color: white;
+    }
+
+    .tabs {
+      display: flex;
+      margin-bottom: 30px;
+      font-size: 24px;
+    }
+
+    .tabs .active {
+      font-weight: bold;
+      color: #1e918d;
+      margin-right: 20px;
+      border-bottom: 2px solid #1e918d;
+    }
+
+    .tabs .inactive {
+      color: #ccc;
+    }
+
+    .input-box {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      background: #f2f9f9;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .forgot {
+      display: inline-block;
+      margin: 10px 0;
+      font-size: 14px;
+      color: #14647f;
+      text-decoration: none;
+    }
+
+    .login-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px;
+      background-color: #1e918d;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .right-side {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .circle {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top-left-radius: 500px;
+      border-bottom-left-radius: 500px;
+    }
+
+    .circle1 {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #118983, #1e918d);
+      z-index: 1;
+    }
+
+    .circle2 {
+      width: 80%;
+      height: 80%;
+      background: linear-gradient(135deg, #60cfc8, #52beba);
+      z-index: 2;
+    }
+
+    .circle3 {
+      width: 60%;
+      height: 60%;
+      background: linear-gradient(135deg, #c4f0ed, #a8e0dd);
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .circle3 img {
+      width: 60%;
+      max-width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">+</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Our products</a>
+      <a href="#">About US</a>
+      <a href="#">Contact US</a>
+    </nav>
+    <button class="top-btn">Sign Up</button>
+  </header>
+
+  <main class="container">
+    <section class="login-box">
+      <div class="tabs">
+        <span class="active">Login</span>
+        <span class="inactive">Sign up</span>
+      </div>
+      <form>
+        <div class="input-box">
+          <input type="text" placeholder="Email or phone number" required />
+        </div>
+        <div class="input-box">
+          <input type="password" placeholder="Password" required />
+        </div>
+        <a href="#" class="forgot">Forgot your password?</a>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+    </section>
+
+    <section class="right-side">
+      <div class="circle circle1"></div>
+      <div class="circle circle2"></div>
+      <div class="circle circle3">
+
+      </div>
+    </section>
+  </main>
+</body>
+</html>

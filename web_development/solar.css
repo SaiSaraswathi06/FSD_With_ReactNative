@@ -1,0 +1,219 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.solar-system {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Sun */
+.sun {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at 30% 30%, #fff, #ffd700, #ff8c00, #ff4500);
+    border-radius: 50%;
+    box-shadow: 0 0 50px #ff8c00, 0 0 100px #ff4500;
+    z-index: 10;
+}
+
+/* Orbit paths */
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform-origin: center;
+    animation: rotateOrbit linear infinite;
+}
+
+/* Planets */
+.planet {
+    position: absolute;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    transform-origin: center;
+}
+
+/* Mercury */
+.mercury-orbit {
+    width: 150px;
+    height: 150px;
+    animation-duration: 5s;
+}
+
+.mercury {
+    width: 12px;
+    height: 12px;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/09/mercury-messenger-globe-pia15162-800x800.jpg') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Venus */
+.venus-orbit {
+    width: 220px;
+    height: 220px;
+    animation-duration: 10s;
+}
+
+.venus {
+    width: 20px;
+    height: 20px;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/09/venus-magellan-colorized-800x800.jpg') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Earth */
+.earth-orbit {
+    width: 300px;
+    height: 300px;
+    animation-duration: 15s;
+}
+
+.earth {
+    width: 22px;
+    height: 22px;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/09/earth-blue-marble-800x800.jpg') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Mars */
+.mars-orbit {
+    width: 380px;
+    height: 380px;
+    animation-duration: 20s;
+}
+
+.mars {
+    width: 18px;
+    height: 18px;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/09/mars-globe-valles-marineris-enhanced-800x800.jpg') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Jupiter */
+.jupiter-orbit {
+    width: 500px;
+    height: 500px;
+    animation-duration: 30s;
+}
+
+.jupiter {
+    width: 45px;
+    height: 45px;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/09/jupiter-voyager-800x800.jpg') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Saturn */
+.saturn-orbit {
+    width: 600px;
+    height: 600px;
+    animation-duration: 40s;
+}
+
+.saturn {
+    width: 40px;
+    height: 40px;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/09/saturn-cassini-800x800.jpg') no-repeat center center;
+    background-size: cover;
+    position: relative;
+}
+
+.ring {
+    position: absolute;
+    width: 70px;
+    height: 15px;
+    background: rgba(210, 180, 140, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(20deg);
+    box-shadow: 0 0 10px rgba(210, 180, 140, 0.5);
+    top: 50%;
+    left: 50%;
+}
+
+/* Uranus */
+.uranus-orbit {
+    width: 700px;
+    height: 700px;
+    animation-duration: 50s;
+}
+
+.uranus {
+    width: 30px;
+    height: 30px;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/09/uranus-voyager-800x800.jpg') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Neptune */
+.neptune-orbit {
+    width: 800px;
+    height: 800px;
+    animation-duration: 60s;
+}
+
+.neptune {
+    width: 30px;
+    height: 30px;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/09/neptune-voyager-800x800.jpg') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Animation */
+@keyframes rotateOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

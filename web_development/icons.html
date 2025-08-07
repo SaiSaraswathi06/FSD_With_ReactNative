@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tech Pulse with Lottie Animation</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.4/lottie.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .lottie-container {
+      width: 400px;
+      height: 400px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1b4b66;
+    }
+
+    p {
+      text-align: center;
+      font-size: 18px;
+      color: #333;
+      max-width: 600px;
+      margin: 10px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to Tech Pulse</h1>
+  <p>Empower your journey from Zero to Hero with interactive learning, real-time collaboration, and AI-powered assistance.</p>
+
+  <div class="lottie-container" id="lottie-animation"></div>
+
+  <script>
+    lottie.loadAnimation({
+      container: document.getElementById('lottie-animation'),
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: 'https://lottie.iconscout.com/lottie/premium/thumb/online-education-4137411-3428877.json'
+    });
+  </script>
+  
+</body>
+</html>

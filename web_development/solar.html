@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfect Solar System</title>
+  <style>
+    body {
+      margin: 0;
+      background: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .solar-system {
+      position: relative;
+      width: 600px;
+      height: 600px;
+    }
+
+    .sun {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      margin-left: -50px;
+      margin-top: -50px;
+      background: radial-gradient(circle, yellow, orange, red);
+      border-radius: 50%;
+      box-shadow: 0 0 60px 20px yellow;
+    }
+
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .planet-orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center;
+    }
+
+    .planet {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Orbits */
+    .orbit1 { width: 140px; height: 140px; }
+    .orbit2 { width: 180px; height: 180px; }
+    .orbit3 { width: 220px; height: 220px; }
+    .orbit4 { width: 260px; height: 260px; }
+    .orbit5 { width: 300px; height: 300px; }
+    .orbit6 { width: 340px; height: 340px; }
+    .orbit7 { width: 380px; height: 380px; }
+    .orbit8 { width: 420px; height: 420px; }
+
+    /* Planet Orbits Animations */
+    .planet1 { width: 14px; height: 14px; background: gold; margin-top: -70px; }
+    .planet2 { width: 16px; height: 16px; background: khaki; margin-top: -90px; }
+    .planet3 { width: 18px; height: 18px; background: deepskyblue; margin-top: -110px; }
+    .planet4 { width: 20px; height: 20px; background: tomato; margin-top: -130px; }
+    .planet5 { width: 26px; height: 26px; background: orange; margin-top: -150px; }
+    .planet6 { width: 24px; height: 24px; background: yellow; margin-top: -170px; }
+    .planet7 { width: 22px; height: 22px; background: lightcyan; margin-top: -190px; }
+    .planet8 { width: 20px; height: 20px; background: blue; margin-top: -210px; }
+
+    .planet1-orbit { animation: rotate 3s linear infinite; }
+    .planet2-orbit { animation: rotate 5s linear infinite; }
+    .planet3-orbit { animation: rotate 7s linear infinite; }
+    .planet4-orbit { animation: rotate 9s linear infinite; }
+    .planet5-orbit { animation: rotate 12s linear infinite; }
+    .planet6-orbit { animation: rotate 16s linear infinite; }
+    .planet7-orbit { animation: rotate 20s linear infinite; }
+    .planet8-orbit { animation: rotate 25s linear infinite; }
+
+    @keyframes rotate {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="solar-system">
+    <div class="sun"></div>
+
+    <!-- Orbits -->
+    <div class="orbit orbit1"></div>
+    <div class="orbit orbit2"></div>
+    <div class="orbit orbit3"></div>
+    <div class="orbit orbit4"></div>
+    <div class="orbit orbit5"></div>
+    <div class="orbit orbit6"></div>
+    <div class="orbit orbit7"></div>
+    <div class="orbit orbit8"></div>
+
+    <!-- Planets in separate orbit containers -->
+    <!-- <div class="planet-orbit planet1-orbit">
+      <div class="planet planet1"></div>
+    </div> -->
+    <div class="planet-orbit planet2-orbit">
+      <div class="planet planet2"></div>
+    </div>
+    <div class="planet-orbit planet3-orbit">
+      <div class="planet planet3"></div>
+    </div>
+    <div class="planet-orbit planet4-orbit">
+      <div class="planet planet4"></div>
+    </div>
+    <div class="planet-orbit planet5-orbit">
+      <div class="planet planet5"></div>
+    </div>
+    <div class="planet-orbit planet6-orbit">
+      <div class="planet planet6"></div>
+    </div>
+    <div class="planet-orbit planet7-orbit">
+      <div class="planet planet7"></div>
+    </div>
+    <div class="planet-orbit planet8-orbit">
+      <div class="planet planet8"></div>
+    </div>
+  </div>
+</body>
+</html>

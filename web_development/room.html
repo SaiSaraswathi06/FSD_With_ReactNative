@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D White Room</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+      perspective-origin: center;
+      overflow: hidden;
+    }
+
+    .room {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      transform-style: preserve-3d;
+      transform: rotateX(0deg) rotateY(0deg) translateZ(-200px);
+    }
+
+    .wall {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: white;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .front  { transform: translateZ(200px); }
+    .back   { transform: rotateY(180deg) translateZ(200px); }
+    .left   { transform: rotateY(-90deg) translateZ(200px); }
+    .right  { transform: rotateY(90deg) translateZ(200px); }
+    .top    { transform: rotateX(90deg) translateZ(200px); }
+    .bottom { transform: rotateX(-90deg) translateZ(200px); }
+  </style>
+</head>
+<body>
+  <div class="room">
+    <div class="wall front"></div>
+    <div class="wall back"></div>
+    <div class="wall left"></div>
+    <div class="wall right"></div>
+    <div class="wall top"></div>
+    <div class="wall bottom"></div>
+  </div>
+</body>
+</html>

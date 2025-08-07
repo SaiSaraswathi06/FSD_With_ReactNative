@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Creative Career Quiz</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background:
+      linear-gradient(rgba(15, 15, 25, 0.65), rgba(15, 15, 25, 0.65)),
+      url("https://designbuzz.com/wp-content/uploads/2019/12/Give-employeesworkers-a-say-in-the-design.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    height: 100px;
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+  }
+
+  .header h2 {
+    font-weight: 600;
+    font-size: 40px;
+    letter-spacing: 2px;
+    color: rgb(94, 94, 201);
+    user-select: none;
+    text-shadow: 0 0 10px rgb(15, 15, 123);
+  }
+
+  .header nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 22px;
+    color: #eee;
+    position: relative;
+    transition: color 0.3s ease;
+    user-select: none;
+  }
+
+  .header nav a:hover {
+    color: skyblue;
+  }
+
+  .header nav a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: #48cae4;
+    transition: width 0.3s ease;
+  }
+
+  .header nav a:hover::after {
+    width: 100%;
+  }
+
+  .hero {
+    text-align: center;
+    margin: 40px 40px 60px;
+  }
+
+  .hero h1 {
+    font-size: 72px;
+    font-weight: 700;
+    color: skyblue;
+    text-shadow: 0 0 4px rgb(1, 1, 48);
+    user-select: none;
+  }
+
+  .hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 28px;
+    line-height: 1.4;
+    color: #ddd;
+    font-weight: 500;
+  }
+
+  .cards-container {
+    max-width: 1320px;
+    margin: 0 auto 50px;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    padding: 25px 30px;
+    height: 320px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures content is spread top-to-bottom */
+    transition: transform 0.3s ease;
+    user-select: none;
+  }
+
+  .card:hover {
+    transform: scale(1.02);
+  }
+
+  /* Styling for the icons within cards */
+  .card-icon {
+      font-size: 3.5rem; /* Large icon size */
+      color:rgb(2, 2, 70); /* Matching the hover color for navigation */
+      margin-bottom: 15px; /* Space between icon and title */
+      text-align: center; /* Center the icon horizontally */
+  }
+
+  .card h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: rgb(1, 1, 48); /* Dark blue for headings */
+    text-align: center; /* Center heading */
+  }
+
+  .card p {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #eee;
+    flex-grow: 1; /* Allows paragraph to take available space */
+    text-align: center; /* Center paragraph text */
+  }
+
+  .quiz-status { /* Kept in case you want to re-add status later */
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffd6d6;
+    margin-bottom: 18px;
+  }
+
+  .btn-group {
+    display: flex;
+    justify-content: center;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    background: linear-gradient(#023e8a, #03045e);
+    border-radius: 12px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(2, 62, 138, 0.6);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+  }
+
+  .btn:hover {
+    background: linear-gradient(#0096c7, #0077b6);
+    box-shadow: 0 10px 14px rgba(2, 62, 138, 0.85);
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 1280px) {
+    .cards-container {
+      grid-template-columns: repeat(3, 1fr);
+      padding: 0 25px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cards-container {
+      grid-template-columns: 1fr; /* Stack cards vertically */
+      padding: 0 20px;
+    }
+
+    .header {
+      flex-direction: column;
+      height: auto;
+      padding: 20px 20px;
+    }
+
+    .header nav {
+      margin-top: 15px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero p {
+        font-size: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header h2 {
+        font-size: 30px;
+    }
+    .header nav a {
+        font-size: 18px;
+        margin-left: 15px;
+    }
+    .hero h1 {
+        font-size: 36px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+    .card {
+        height: auto; /* Allow card height to adjust to content */
+        padding: 20px;
+    }
+    .card-icon { /* Adjust icon size for smaller screens */
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+    }
+    .card h3 {
+        font-size: 1.5rem;
+    }
+    .card p {
+        font-size: 1rem;
+    }
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <h2>CareerQuiz</h2>
+  <!--<nav>
+    <a href="#">Home</a>
+    <a href="#">Explore</a>
+    <a href="#">Quizzes</a>
+    <a href="#">Contact</a>
+    <a href="#">About</a>
+  </nav>-->
+</header>
+
+<div class="hero">
+  <h1>Career Quiz</h1>
+  <p>Discover your potential! Our Career Quiz helps you understand your unique strengths and interests, so you can choose the right career path that truly excites you.</p>
+</div>
+
+<div class="cards-container">
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+    <h3>Software Developer</h3>
+    <p>Build applications and systems that solve real-world problems through code.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://www.sanfoundry.com/software-engineering-questions-answers/" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+    <h3>Data Scientist</h3>
+    <p>Analyze and interpret complex data to derive insights for informed decisions.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://www.geeksforgeeks.org/quizzes/data-science-quiz/" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-brush"></i></div>
+    <h3>UI/UX Designer</h3>
+    <p>Design intuitive and visually appealing digital experiences for users.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://thedesignquiz.com/" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-shield-alt"></i></div>
+    <h3>Cybersecurity Analyst</h3>
+    <p>Protect computer systems and networks from online threats and breaches.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://www.freetimelearning.com/online-quiz/ethical-hacking-quiz.php" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+    <h3>AI Engineer</h3>
+    <p>Develop intelligent models and machine learning systems for various applications.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://www.proprofs.com/quiz-school/topic/artificial-intelligence" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+    <h3>Game Developer</h3>
+    <p>Create interactive and immersive video games using graphics and logic.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://www.proprofs.com/quiz-school/story.php?title=computer-game-development-quiz-1" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+    <h3>Product Manager</h3>
+    <p>Lead the development of products from initial idea to successful launch.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://www.proprofs.com/quiz-school/topic/product-management" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-cloud"></i></div>
+    <h3>Cloud Architect</h3>
+    <p>Design and implement cloud infrastructure solutions for modern applications.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://quizgecko.com/learn/cloud-architecture-quiz-rixa5v" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-file-alt"></i></div>
+    <h3>Technical Writer</h3>
+    <p>Communicate complex technical information clearly through documentation.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://www.vskills.in/practice/technical-writer-mock-test#google_vignette" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon"><i class="fa-solid fa-cogs"></i></div>
+    <h3>DevOps Engineer</h3>
+    <p>Bridge development and operations teams with automation and continuous integration.</p>
+    <div class="btn-group">
+      <a class="btn" href="https://app.testdome.com/screening/challenge/170" target="_blank">Take Quiz</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

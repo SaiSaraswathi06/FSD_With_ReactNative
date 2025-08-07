@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1e1e1e;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.grandparent{
+    perspective: 250px;
+}
+.parent{
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s linear;
+    width:800px;
+    height: 280px;
+}
+
+.card {
+  top: 0px;
+  position: absolute;
+  display: flex;
+  width: 800px;
+  height: 280px;
+  background-image: linear-gradient(to right bottom, #ffc1f3, #e0aaff);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.left-section {
+  flex: 1;
+  background-color: #7cfc00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+}
+
+.right-section {
+  flex: 2;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #333;
+}
+
+.top-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.name-role {
+  min-width: 180px;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: bold;
+  color: #2c003e;
+  margin: 0;
+}
+
+.role {
+  font-size: 16px;
+  margin-top: 6px;
+  color: #4a0072;
+}
+
+.contact-info p {
+  font-size: 14px;
+  margin: 6px 0;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+.contact-info i {
+  margin-right: 8px;
+  color: #6a1b9a;
+}
+
+.social-section p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.socials {
+  display: flex;
+  gap: 20px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.socials a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #6a1b9a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.back{
+    top: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color:#7cfc00 ;
+    width: 800px;
+    height: 280px;
+    transform: rotateY(180deg);
+    position: absolute;
+    backface-visibility: hidden;
+}
+.parent:hover{
+    transform: rotateY(180deg);
+}

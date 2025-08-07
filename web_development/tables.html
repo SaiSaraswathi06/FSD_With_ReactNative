@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image in One Table Cell</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 2px solid black;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        .tables {
+            margin: 10px;
+        }
+        img {
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+   
+
+    <div class="tables">
+        <input type="number" id="rows" required placeholder="Rows" />
+        <input type="number" id="cols" required placeholder="Cols" />
+        <button onclick="createTables()">Create_Table</button>
+    </div>
+
+    <script src="./tables_script.js"></script>
+    <div class="tables">
+        <button onclick="fun1()">left</button>
+        <button onclick="fun2()">right</button>
+        <button onclick="fun3()">top</button>
+        <button onclick="fun4()">bottom</button>
+    </div>
+
+</body>
+</html>
+

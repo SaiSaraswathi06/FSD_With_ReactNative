@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "project"
+		}
+	],
+	"settings": {
+		"liveServer.settings.root": "/",
+		"liveServer.settings.port": 63404
+	}
+}

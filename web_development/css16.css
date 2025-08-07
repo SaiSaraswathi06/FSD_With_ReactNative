@@ -1,0 +1,25 @@
+.parent {
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    border: 2px solid black;
+    cursor: pointer;
+}
+
+.submenu {
+    display: none;
+}
+
+.parent:hover .submenu {
+    display: block;
+}
+
+.submenu:hover {
+    background-color: gray;
+}
+
+.submenu {
+    padding: 5px;
+}

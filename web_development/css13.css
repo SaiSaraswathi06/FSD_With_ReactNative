@@ -1,0 +1,22 @@
+ .parent p{ 
+    color: red;
+ }
+ .parent > p{
+    color:blue;
+ }
+div + p{
+    color: red;
+ }
+ div ~ p{
+    color: red;
+ }
+ /*  -->space combinator selects all the innner
+ childs of the parent also and applies the color*/ 
+ /* '>' greater than combinator selects all
+    the childs which are in the first level*/
+ /*  '+' select the sibling elements which exists
+    right after the given elements */
+/* ~ this is also like + combinator but + selects only the sibling
+    that is right next to div tag but ~ selects all the paragraphs that are
+    siblings to div not only the first one */
+ /* +selects first sibling and ~ selects all the siblings */
